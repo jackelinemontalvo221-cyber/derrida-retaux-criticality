@@ -1,0 +1,1561 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Geom}{Geom}
+\allowdisplaybreaks[2]
+\title{Critical amplitudes and geometric comparison\\in the Derrida--Retaux recursion}
+\author{}
+\date{Working paper \enspace$\cdot$\enspace 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the critical Derrida--Retaux recursion with fixed offspring number \(m\), let \(q_n=\Prob(X_n>0)\). For every nonconstant critical initial law with finite tilted third moment, we prove \(n^2q_n\to 4/(m-1)^2\), \(n(\E[m^{X_n}]-1)\to 2/(m-1)\), and \(n^3(q_{n+1}-q_n)\to-8/(m-1)^2\). A centered transform identifies the survival tail sum. The lattice recursion gives its pointwise limit and controls the signed one-generation difference. Under the additional finite tilted fourth moment assumption, the coefficient of \((\log n)/n^3\) in \(q_n\) is \(4(m+1)/(m-1)^3\); the constant at order \(n^{-3}\) depends on the law. For an initial tilted tail sum asymptotic to \(L k^{-3-\theta}\), \(L>0\), the first survival correction has order \(n^{-2-\theta}\) for \(0<\theta<1\). We compute the shift in the logarithmic coefficient for a tilted tail sum asymptotic to \(Lk^{-4}\), and a double logarithmic correction for \(Lk^{-4}/\log k\). For tilted tail sums \(T_0(k)=o(k^{-4})\), we characterize existence of the constant at order \(n^{-3}\) after the prescribed logarithmic terms by convergence of a signed series in the initial tail. We also derive a separate logarithmic correction for geometric offspring and give finite-generation interval certificates for the standard binary and ternary initial laws.
+\end{abstract}
+
+\section{The critical amplitude}
+Let \(m\ge2\) be an integer. Given a nonconstant nonnegative integer-valued \(X_0\), define \(X_{n+1}=(X_{n,1}+\cdots+X_{n,m}-1)^+\) using independent copies of \(X_n\). Throughout Sections 1--3 assume
+\[
+ (m-1)\E[X_0m^{X_0}]=\E[m^{X_0}],\qquad
+ \E[X_0^3m^{X_0}]<\infty.
+\]
+Write \(b=m-1,\ c=2/b,\ \kappa=b/2,\ e_n=\E[m^{X_n}]-1,\ q_n=\Prob(X_n>0)\), and \(M_n=\E X_n\).
+Chen, Derrida, Hu, Lifshits and Shi conjectured \(ne_n\to c\) and \(n^2q_n\to c^2\) \cite[Conjectures 4b and 1]{CDHLS}. Their Theorem 3 and Propositions 1--3 give
+\begin{equation}
+ e_n\asymp n^{-1},\qquad
+ D_n:=\sum_{k<n}e_k-c\log n=O(1).
+ \label{known}
+\end{equation}
+Indeed, their product bounds give \(\Pi_n:=\prod_{i<n}(1+e_i)^b\asymp(1+n)^2\). Replacing \(\log(1+e_i)\) by \(e_i\) in its logarithm costs a summable error. Nonconstancy excludes the binary fixed trajectory \(X_n\equiv1\).
+
+\begin{theorem}[Critical generating-function amplitude]\label{amplitude}
+Under the above assumptions, \(ne_n\longrightarrow 2/(m-1)\).
+\end{theorem}
+\begin{proof}
+Write \(G_n=1+e_n\), \(g_n=\Prob(X_n=0)^m\), and \(h(p)=e^{p/b}(1-e^p/m)\). Center the tilted transform at its mean under the critical identity \(b\E[X_nm^{X_n}]=G_n\):
+\[
+ \chi_n(p)=\E[m^{X_n}e^{-p(X_n-1/b)}],\qquad
+ \chi_{n+1}(p)=\chi_n(p)^m/m+h(p)g_n .
+\]
+The recursion follows by separating the all-zero offspring sum. Put \(V_n=\chi_n''(0)\), \(J_n=-\chi_n'''(0)\), taking right derivatives. Since \(\chi_n'(0)=h'(0)=0\), \(h''(0)=-1/b\), \(h'''(0)=-(m+1)/b^2\),
+\[
+ V_{n+1}=G_n^b V_n-g_n/b,\qquad J_{n+1}=G_n^b J_n+(m+1)g_n/b^2 .
+\]
+In particular \(J_n+(m+1)V_n/b=D_*\Pi_n\), where
+\(D_*=\E[m^{X_0}(X_0-1/b)^2(X_0+m/b)]>0\).
+The polynomial in this expectation bounds \(x^3\) up to a constant multiple and an additive constant on \(x\ge0\). Hence \(\E[m^{X_n}X_n^3]=O(\Pi_n)\), and the critical first moment and Cauchy--Schwarz give \(V_n=O(\sqrt{\Pi_n})\). Summing the recursion for \(V_n/\Pi_n\) backwards from its zero limit yields \(V_n=\Pi_n\sum_{j\ge n}g_j/(b\Pi_{j+1})\). As \(q_n\le e_n/b\to0\), we obtain \(V_n\asymp n\) and \(J_n\sim D_*\Pi_n\).
+
+\smallskip\noindent\emph{Entrance estimate.}
+Set \(u_n=\chi_n(p)-G_n\), \(R_n=u_n-p^2V_n/2+p^3J_n/6\).
+For \(0\le p\le1\), Jensen's inequality gives \(u_n\ge0\). Taylor's bound for the exponential on \(X_n-1/b\ge-1/b\), and the zero first centered moment, give \(u_n\le Cp^2V_n\). Also \(\chi_n(p)\le e^{1/b}G_n\). Thus the binomial terms beyond the linear term in \(((G_n+u_n)^m-G_n^m)/m\) total \(O(u_n^2)\). Subtracting the exact second and third moment recursions and Taylor expanding \(h\) gives
+\[
+ |R_{n+1}-G_n^bR_n|\le Cp^4(1+n)^2,\qquad
+ |R_n|\le C\Pi_n\big(|R_0|+np^4\big).
+\]
+Here \(R_0=o(p^3)\) as \(p\downarrow0\) by dominated convergence using the finite tilted third moment. Only \(h\) needs four derivatives at zero.
+
+\smallskip\noindent\emph{Compactness and limiting equations.}
+For \(n=\lfloor Nt\rfloor\) and fixed \(s>0\) put
+\[
+ S_N=bNe_n,\quad K_N=bV_n/N,\quad P_N=bJ_n/N^2,\quad
+ H_N(t,s)=bN[\chi_n(s/N)-G_n].
+\]
+On each compact interval in \(0<t<\infty\) these fields are bounded. The exact mass recursion and \(g_n\le1\) imply \(e_{n+1}-e_n\le C e_n^2\); hence the sum of the positive increments of \(S_N\) is bounded, and so is its total variation. The recursions for \(V_n,J_n,\chi_n\) bound each step of \(K_N,P_N,H_N\) by \(C_s/N\) there. From any sequence \(N\to\infty\), Helly's theorem and compactness of the linear interpolants therefore give a common subsequence on all compact intervals: \(S_N\to S\) in \(L^1_{\rm loc}\) and almost everywhere, and \(K_N,P_N,H_N\) converge locally uniformly, taking positive rational \(s\) simultaneously. The bounds above give \(0<S\le C/t\) almost everywhere, \(K\asymp t\), \(P\asymp t^2\) on the whole half-line. Expanding \(G_n^b=1+S_N/N+O(N^{-2})\), using \(g_n\to1\), and summing the difference equations gives in the locally absolutely continuous sense
+\begin{equation}
+ K'=SK-1,\qquad P'=SP,\qquad
+ \partial_t H=SH+H^2/2-s^2/2 . \label{limitode}
+\end{equation}
+In the transform equation the quadratic binomial term is \(bG_n^{b-1}u_n^2/2\), and \(h(s/N)-h(0)=-s^2/(2bN^2)+O_s(N^{-3})\).
+The entrance estimate gives at each fixed \(s\)
+\[
+ H(t,s)=s^2K(t)/2-s^3P(t)/6+O_s(t^3) \quad(t\downarrow0).
+\]
+We also have \(0\le H(t,s)\le s\) and \(H(t,s)\ge s-C/t\).
+Indeed, \(1\le\E[(me^{-s/N})^{X_n}]\le G_n\) when \(N\) is large. Multiplying by \(e^{s/(bN)}\), subtracting \(G_n\), and taking the scaled limit gives the upper and lower estimates, with \(u_n\ge0\) supplying the other lower bound.
+
+\smallskip\noindent\emph{Identification on the half-line.}
+The regularization below is motivated by the transform used for the soft diamond recursion in \cite[Section~6]{diamond}. Put \(w=K^2/P\),
+\(y(t)=\exp[-\tfrac12\int_0^t H(v,s)\,\dd v]\), and \(U=2Hy/(s^2 K)\).
+Both \(w\) and its reciprocal are bounded. Differentiating \eqref{limitode} gives
+\[
+ U'=(U-y)/K,\qquad y'=-s^2KU/4,\qquad
+ wU'=\frac{y}{P}(2H/s^2-K),\qquad (wU')'=s^2 wU/4 .
+\]
+Since \(P\asymp t^2\), the cubic entrance estimate gives \(U(0)=1\), \((wU')(0)=-s/3\). The lower bound \(H\ge s-C/t\) for \(t\ge1\) implies that \(y\) decays exponentially up to a power of \(t\). Both \(U\) and \(wU'\) are therefore square integrable at infinity.
+
+With \(z=is/2\), the vector \(Y=(U,wU'/z)^{\mathsf T}\) solves the canonical system
+\[
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}Y'
+  =z\,\mathcal H Y,\qquad \mathcal H=\operatorname{diag}(w,1/w).
+\]
+Its value at zero is \((1,2i/3)^{\mathsf T}\). The uniformly positive Hamiltonian on the half-line is in the limit-point case: its trace integral is infinite. The square-integrable solution thus gives Weyl coefficient \(2i/3\) at every such \(z\), and analyticity gives this value throughout the upper half-plane. The constant Hamiltonian \(\operatorname{diag}(2/3,3/2)\) has the same coefficient, with solution \(e^{izt}(1,2i/3)^{\mathsf T}\). Reparametrize each system by the integral of its trace. The inverse uniqueness theorem for trace-normalized Hamiltonians \cite[Theorem~2.2]{EKT} identifies them almost everywhere. Equality of their diagonal ratios gives \(w=2/3\) almost everywhere, hence everywhere by local absolute continuity. Now \(w'/w=S-2/K\) and \(K'=SK-1\) give \(K'=1\). Its entrance bound gives \(K=t\), hence \(S=2/t\) almost everywhere.
+
+Finally \(S_N\) can increase by at most \(C/N\) in any one step on an interior time interval. At \(t=1\) the values of \(S_N\) are bounded above by their averages immediately to the left plus \(C\delta+O(N^{-1})\), and below by their averages to the right minus the same error, for intervals of length \(\delta\). Passage first to the subsequential \(L^1\) limit and then to \(\delta\downarrow0\) gives \(S_N(1)\to2\). Every initial subsequence admits this refinement, proving the theorem.
+\end{proof}
+
+We will also use the scaled transform at \(t=1\). In the proof above \(w=2/3\) gives \(U=e^{-st/2}\) from its initial data. Thus \(y=U-KU'=(1+st/2)e^{-st/2}\) and \(H=-2y'/y=s^2t/(2+st)\). Undoing the centering factor \(e^{s/(bn)}\) at \(t=1\) yields
+\begin{equation}
+ bn\big(\E[(me^{-s/n})^{X_n}]-1\big)\longrightarrow 2+H(1,s)-s
+ =\frac4{2+s}\qquad(s\ge0).
+ \label{bulklaplace}
+\end{equation}
+The transform on the left decreases in \(s\), so convergence on the positive rationals extends to every \(s>0\) by continuity. Theorem~\ref{amplitude} gives the value at zero.
+
+Set \(A_n=(b/m)[1-(1-q_n)^m]\), \(\varphi(z)=((1+z)^m-1-mz)/m\), and \(T_n=\sum_{k\ge n} A_k\). Splitting the offspring sum at zero gives
+\begin{equation}
+ e_{n+1}-e_n=\varphi(e_n)-A_n,\qquad M_{n+1}=mM_n-(m/b)A_n .
+ \label{rec}
+\end{equation}
+\begin{theorem}[Tail criteria]\label{tails}
+The following four quantities converge to their displayed constants if any one of them does:
+\[
+ ne_n\to c,\quad nT_n\to2c,\quad n\sum_{k\ge n}q_k\to c^2,\quad
+ n\left(\sum_{k\ge n}M_k+M_n/b\right)\to 4m/b^3 .
+\]
+In addition, existence of a finite limit of \(n^2A_n\) implies \(ne_n\to c\).
+\end{theorem}
+\begin{proof}
+Set \(S_n=\sum_{k\ge n}\varphi(e_k)\). Since \(\varphi(z)=\kappa z^2+O(z^3)\), \eqref{known} gives \(S_n=O(n^{-1})\). Also \(M_n\le e_n/b\), by \(m^k\ge1+bk\). Summing \eqref{rec} to a finite endpoint and sending it to infinity gives
+\[
+ T_n=e_n+S_n,\qquad (m/b)T_n=b\sum_{k\ge n}M_k+M_n .
+\]
+In the second identity convergence follows from the finite limit of the partial sums. Since \(bq_k/m\le A_k\le bq_k\) and \(0\le bq_k-A_k\le b^2q_k^2/2\), we have \(n\sum_{k\ge n}q_k=O(1)\). The difference \(n(b\sum_{k\ge n}q_k-T_n)\) tends to zero by bounding one factor of \(q_k^2\) by \(\sup_{k\ge n}q_k=o(1)\). These identities give the last two equivalences.
+
+If \(ne_n\to c\), comparison with \(\sum_{k\ge n}k^{-2}\sim1/n\) gives \(nS_n\to\kappa c^2=c\). Conversely let \(\tau_n=nT_n\to2c\), \(s_n=nS_n\). Then \(0\le s_n\le\tau_n\), and \(S_n-S_{n+1}=\varphi(e_n)\) yields
+\[
+ n(s_{n+1}-s_n)=s_n-\kappa(2c-s_n)^2+o(1).
+\]
+The polynomial on the right has roots \(c,4c\). On the eventual range \([0,5c/2]\) its sign is negative below \(c\) and positive above \(c\). If \(s_n\ge c+\eta\) at a sufficiently late index, the polynomial has a positive minimum on \([c+\eta,5c/2]\). All subsequent increments are then bounded below by a positive multiple of \(1/n\), contradicting boundedness. Below \(c-\eta\) a negative maximum gives the corresponding contradiction. Thus \(s_n\to c\) and \(ne_n=\tau_n-s_n\to c\).
+
+If \(n^2A_n\to A\), the bounded sequence \(y_n=ne_n\) satisfies \(n(y_{n+1}-y_n)=y_n+\kappa y_n^2-A+o(1)\) by \eqref{rec}. The polynomial is strictly increasing on the nonnegative half-line with one nonnegative zero. The same harmonic-sum argument forces convergence to this zero. Equation \eqref{known} implies \(\sum_{1\le k<n}e_k/\log n\to c\), which identifies the zero as \(c\).
+\end{proof}
+
+\subsection{From the survival tail sum to individual generations}
+Write \(d_{n,k}=m^k\Prob(X_n=k)\) for \(k\ge1\). Theorem~\ref{tails} fixes the average of \(q_i\) on every interval \([n,(1+\theta)n)\). To recover \(q_n\), we estimate how far it can vary within such an interval.
+
+\begin{theorem}[Survival amplitude and lattice local limit]\label{survival}
+For every critical initial law satisfying the assumptions of Theorem~\ref{amplitude},
+\[
+ n^2q_n\longrightarrow \frac4{b^2},\qquad
+ \sup_{k\ge1}\left|n^2d_{n,k}-\frac4b e^{-2k/n}\right|\longrightarrow0.
+\]
+There is a constant \(C\) depending on the initial law and \(m\) such that, for integers \(n,k\ge1\) and \(1\le h\le n\),
+\begin{equation}
+ |d_{n+h,k}-d_{n,k}|+|d_{n,k+h}-d_{n,k}|
+ \le \frac{Ch[1+\log(n/h)]}{(n+k)^3}.
+ \label{modulus}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put \(r_i=1-q_i\), \(f_i(u)=d_{i,u-i}\) for integer \(u>i\), and \(f_i(u)=0\) elsewhere. On the event that exactly one offspring is positive, subtracting one preserves the coordinate \(u=i+k\) of every particle that remains positive. With convolution on \(\mathbb Z\), the full recursion is
+\begin{align}
+ f_{i+1}(u)&=\mathbf1_{\{u>i+1\}}r_i^b f_i(u)+J_i(u),\nonumber\\
+ J_i(u)&=\mathbf1_{\{u>i+1\}}\sum_{j=2}^m
+ \frac1m\binom mj r_i^{m-j} f_i^{*j}\big(u+(j-1)i\big).
+ \label{sourcerec}
+\end{align}
+Indeed, \(j\) positive offspring with sizes \(k_1,\ldots,k_j\) give output size \(\sum k_s-1\) and output coordinate \(u=i+\sum k_s\). Their input coordinates sum to \(u+(j-1)i\). Tilting the output contributes the factor \(1/m\).
+
+\smallskip\noindent\emph{A pointwise bound from early generations.}
+We have \(\|f_i\|_1=e_i+q_i\le C/(i+1)\) by \eqref{known} and \(q_i\le e_i/b\). Also
+\(\sum_u u^3 f_i(u)\le C(i+1)^2\) by the tilted third-moment bound in the proof of Theorem~\ref{amplitude} and \((i+k)^3\le4(i^3+k^3)\). In \eqref{sourcerec} the output coordinate is at most the sum of the input coordinates. The inequality \((\sum_{s=1}^j u_s)^3\le j^2\sum_s u_s^3\) bounds the third moment of each convolution by \(j^3\|f_i\|_1^{j-1}\sum_u u^3f_i(u)\). Hence
+\[
+ \|J_i\|_1\le C(i+1)^{-2},\qquad \sum_u u^3J_i(u)\le C(i+1).
+\]
+For integers \(1\le L<R\le2L\), let \(U=f_L+\sum_{i=L}^{R-1}J_i\). Positivity and \eqref{sourcerec} give \(f_i\le U\) for \(L\le i\le R\). The preceding bounds imply
+\(\|U\|_1\le C/L\) and \(\sum_u u^3U(u)\le CL^2\).
+Fix a target coordinate \(a=n+k\) with \(k\ge1\). For each \(j\ge2\), the sites \(a+(j-1)i\) are distinct as \(i\) runs through the block. Every tuple counted by \(U^{*j}\) at any of these sites contains an entry at least \(a/m\). Thus
+\[
+ \sum_{i=L}^{R-1} f_i^{*j}\big(a+(j-1)i\big)
+ \le j\|U\|_1^{j-1}\!\sum_{u\ge a/m}U(u)
+ \le C L^{3-j}/a^3\le C L/a^3.
+\]
+At \(i=0\) the finite third moments of \(f_0,J_0\) give \(f_0(a)+J_0(a)\le C/a^3\). Summing the block bound over consecutive dyadic intervals starting at 1, truncating the last interval, shows that all terms with \(i<L\), together with the initial term, contribute at most \(C(1+L)/a^3\) in the iteration of \eqref{sourcerec}. All transport factors in that iteration lie in \([0,1]\). Taking \(L=n\) gives
+\begin{equation}
+ d_{n,k}\le \frac{C(1+n)}{(n+k)^3},\qquad
+ q_n=\sum_{k\ge1}m^{-k}d_{n,k}\le \frac{C}{(1+n)^2}.
+ \label{earlybound}
+\end{equation}
+
+\smallskip\noindent\emph{Comparing nearby target coordinates.}
+Write \(\Delta f_i=f_{i+1}-f_i\) and \(F_i=f_i*f_i\). For \(1\le j\le m\) and any integer \(z\ge1\), a tuple contributing to \(f_i^{*j}(z)\) has an entry at least \(z/j\). By \eqref{earlybound} its mass at that entry is at most \(C(i+1)/z^3\); the other \(j-1\) entries have total product mass at most \(\|f_i\|_1^{j-1}\). This gives
+\[
+ f_i^{*j}(z)\le C(i+1)^{2-j}/z^3,\qquad J_i(u)\le C/u^3\quad(u\ge1).
+\]
+The \(i=0\) case of the pointwise input bound follows directly from the initial tilted third moment. By \eqref{sourcerec}, \(\|\Delta f_i\|_1\le (1-r_i^b)\|f_i\|_1+f_i(i+1)+\|J_i\|_1\le C/(i+1)^2\). At every \(u\ge1\), \eqref{earlybound} bounds the loss from \(1-r_i^b\) by \(C/u^3\), whence
+\[
+ |\Delta f_i(u)|\le C/u^3+f_i(i+1)\mathbf1_{\{u=i+1\}} .
+\]
+For \(a\ge2\) and \(v\ge i\) set \(z=a+v\). In the convolution \(\Delta F_i=(\Delta f_i)*(f_i+f_{i+1})\) at this site, at least one coordinate is at least \(z/2\). If that coordinate belongs to \(f_i+f_{i+1}\), its mass is at most \(C(i+1)/a^3\), and the other factor has norm \(\|\Delta f_i\|_1\). If it belongs to \(\Delta f_i\), the term \(C/u^3\) contributes at most \(C(\|f_i\|_1+\|f_{i+1}\|_1)/a^3\). The exceptional coordinate \(i+1\) has mass at most \(C/(i+1)^2\), and its partner is \(z-i-1\ge a-1\), of mass at most \(C(i+1)/a^3\). Together these estimates give
+\[
+ |\Delta F_i(a+v)|\le C/[(i+1)a^3]\qquad(v\ge i).
+\]
+The binary coefficient reaching generation \(n\) is \((b/2)r_i^{m-2}\prod_{s=i+1}^{n-1}r_s^b\). Its distance from \(b/2\) is at most \(C\sum_{s\ge i}q_s\le C/(1+i)\). At \(a=n+k\), the error in dropping this weight and the combined terms with \(j\ge3\) are each bounded by \(C/[(i+1)a^3]\), using the convolution estimate above. Iterating \eqref{sourcerec}, with the early-generation bound for \(i<L\), gives uniformly for \(1\le L\le n\)
+\begin{equation}
+ d_{n,k}=\frac b2\sum_{i=L}^{n-1}F_i(a+i)
+ +O\left(\frac{L+1+\log(n/L)}{a^3}\right).
+ \label{binarysum}
+\end{equation}
+Take \(L=h\) and compare the sum at \((n,k)\) with the sum at \((n',k')=(n+h,k)\) or \((n,k+h)\). In either case the new target coordinate is \(a+h\). Shifting the second summation index to \(v=i+h\) replaces its summand by \(F_{v-h}(a+v)\). Its range is \([L+h,n'+h)\), whose symmetric difference with \([L,n)\) has at most \(3h\) integer indices. The \(j=2\) convolution bound gives \(C/a^3\) for each unmatched term. On the common range, the difference \(F_v(a+v)-F_{v-h}(a+v)\) is the sum of \(\Delta F_i(a+v)\) over \(v-h\le i<v\). Each index \(i\) occurs at most \(h\) times and satisfies \(h\le i<n\) and \(i\le v\). The total absolute error is at most \(Ch[1+\log(n/h)]/a^3\). Since \(n'\le2n\), the two errors in \eqref{binarysum} satisfy the same bound. This proves \eqref{modulus}.
+
+\smallskip\noindent\emph{Tail and space averages.}
+Summing the time estimate against \(m^{-k}\) gives \(n^2|q_{n+h}-q_n|\le C(h/n)[1+\log(n/h)]\) for \(1\le h\le n\). Fix \(0<\theta<1\) and let \(H_n=\lfloor\theta n\rfloor\). By Theorems~\ref{amplitude} and~\ref{tails},
+\[
+ \frac{n^2}{H_n}\sum_{i=n}^{n+H_n-1}q_i\longrightarrow \frac{c^2}{1+\theta}.
+\]
+The distance between this average and \(n^2q_n\) is at most \(C\theta[1+\log(1/\theta)]\), since \(x[1+\log(1/x)]\) increases on \((0,1)\). Sending \(\theta\downarrow0\) proves the survival amplitude.
+
+For the local limit, the measures \(\nu_n=n\sum_{k\ge1}d_{n,k}\,\delta_{k/n}\) converge weakly to \(g(x)\,\dd x\) on \([0,\infty)\), where \(g(x)=4e^{-2x}/b\). Indeed, their Laplace transforms are \(n(\E[(me^{-s/n})^{X_n}]-1+q_n)\), and \eqref{bulklaplace} and \eqref{earlybound} give the Laplace transform of \(g\), including its total mass at \(s=0\). For any \(k_n/n\to x\ge0\), the mean of \(n^2d_{n,k}\) over \(k_n\le k<k_n+H_n\) tends to \(\theta^{-1}\int_x^{x+\theta}g(v)\,\dd v\), since the limiting measure has no endpoint atoms. The space estimate in \eqref{modulus} bounds the distance of this mean from \(n^2d_{n,k_n}\) by \(C\theta[1+\log(1/\theta)]\). Letting \(\theta\downarrow0\) gives \(g(x)\). If \(k_n/n\to\infty\), \eqref{earlybound} gives \(n^2d_{n,k_n}\to0\). Every sequence of sites has a subsequence with \(k_n/n\) convergent in \([0,\infty]\), which proves the asserted uniformity.
+\end{proof}
+
+\smallskip\noindent\emph{Conditional law on survival.}
+The law of \(X_n\) given \(X_n>0\) converges in total variation at rate \(O(\log(en)/n)\) to the geometric law with masses \(b\,m^{-k}\), \(k\ge1\). In particular,
+\[
+ \E[X_n\mid X_n>0]=m/b+O(\log(en)/n),\qquad
+ n^2\E X_n\longrightarrow 4m/b^3 .
+\]
+Indeed, \eqref{modulus} gives \(|d_{n,k}-d_{n,1}|\le Ck\log(en)/n^3\) for \(k\le n+1\), and \eqref{earlybound} gives the same bound for \(k>n+1\). Summing against \(m^{-k}\) yields \(|d_{n,1}-bq_n|\le C\log(en)/n^3\). Dividing by \(q_n\asymp n^{-2}\) gives an error at most \(C(1+k)m^{-k}\log(en)/n\) in each conditional mass. This bound is summable against both \(1\) and \(k\), giving the two conclusions.
+
+\subsection{The signed one-generation difference}
+\begin{theorem}\label{signedstep}
+Under the assumptions of Theorem~\ref{amplitude},
+\[
+ n^3(q_{n+1}-q_n)\longrightarrow-\frac8{(m-1)^2}.
+\]
+In particular, the survival probability is strictly decreasing for all sufficiently large generations.
+\end{theorem}
+\begin{proof}
+Write \(A_i(x)=d_{i,x}\) for \(x\ge1\), extended by zero elsewhere, and \(v_i=i+1\). All constants below may depend on \(m\) and the initial law. We first estimate early terms evaluated near a distant coordinate \(a=n+k\), uniformly in \(k\ge1\). For \(1\le j\le 2m\), \(e\in\{0,1\}\), and \(0<\eta<1/2\), we claim
+\begin{equation}
+ \sum_{0\le i<\eta n} v_i^{j-3} A_i^{*j}(a-i+e)
+ \le \frac{C(1+\eta n)}{a^4}+\frac{o(1)}{a^3},
+ \label{earlygradient}
+\end{equation}
+where the \(o(1)\) tends to zero as \(a\to\infty\), uniformly in \(\eta,n,k\).
+
+\smallskip\noindent\emph{Truncation and the initial tail.}
+Take \(B=a/(16m^2)\). In \eqref{sourcerec} start with \(f_0^\ell(u)=f_0(u)\mathbf1_{\{u\le B\}}\) and keep the original \(r_i\) at every generation. Positivity gives \(f_i^\ell\le f_i\). For \(W(u)=(u-B)_+^4\), set \(M_i=\sum W(u)f_i^\ell(u)\). The function \(u^4-W(u)\) is convex and vanishes at zero, hence is superadditive on \([0,\infty)\). Expansion of the fourth power therefore gives
+\[
+ W\Big(\sum_{\alpha=1}^j u_\alpha\Big)
+ \le\sum_\alpha W(u_\alpha)+C_m\sum_{\alpha\ne\beta}u_\alpha^3u_\beta
+ \quad(1\le j\le m).
+\]
+Here the mixed monomials are bounded by the displayed sum by weighted arithmetic-geometric mean. In the recursion, each output coordinate is at most the sum of its inputs. The coefficient of \(M_i\) is at most \((r_i+\|f_i^\ell\|_1)^b\le G_i^b\). The mixed terms cost at most \(Cv_i^2\), since \(\sum u^3 f_i(u)\le Cv_i^2\) and \(\sum u f_i(u)=i\|f_i\|_1+\E[X_i m^{X_i}]\le C\). Thus \(M_0=0,\ M_{i+1}\le G_i^b M_i+Cv_i^2\); division by \(\Pi_{i+1}\asymp v_i^2\) gives \(M_i\le Cv_i^3\). The nonlinear source \(J_i^\ell\) alone has \(W\)-moment at most \(Cv_i^2\), since its terms linear in \(M_i\) come with at least one factor \(\|f_i^\ell\|_1\le C/v_i\). On each dyadic block \([L,R)\) from the proof of \eqref{earlybound}, the envelope \(U^\ell=f_L^\ell+\sum_{s=L}^{R-1}J_s^\ell\) consequently satisfies \(\sum W U^\ell\le CL^3\) and \(\|U^\ell\|_1\le C/L\). For a target \(u\ge2mB\), each tuple contributing to a source along that target has a coordinate \(w\ge u/m\) with \(W(w)\ge(u/(2m))^4\). Distinct source times use disjoint sets of tuples as before. The block contributes at most \(CL^2/u^4\); the initial mass is zero there and the time-zero nonlinear term costs \(C/u^4\). Summation yields
+\[
+ f_i^\ell(u)\le C v_i^2/u^4\qquad(u\ge2mB,\ u>i).
+\]
+For \(i<\eta n\), a tuple at \(a-i+e\) with \(j\le2m\) has a size at least \(a/(4m)\). Applying this bound to that entry in the absolute coordinate, and summing the remaining masses, bounds the truncated summand in \eqref{earlygradient} by \(C/a^4\).
+
+To restore the discarded initial masses put \(H_s(z)=r_s+\sum_{x\ge1}A_s(x)z^x\), and let \(K_i(l)\) be the coefficient of \(z^l\) in \(\prod_{s<i}H_s(z)^b\), with \(K_i(l)=0\) for \(l<0\). Telescoping each difference of two convolution powers in \eqref{sourcerec}, and dropping the output truncation, gives
+\[
+ 0\le f_i(u)-f_i^\ell(u)\le\sum_{y>B}f_0(y)K_i(u-y).
+\]
+Indeed the single-step linear upper bound has kernel \(H_s(z)^b\): the choice of one differing factor gives \(j\binom mj/m=\binom{m-1}{j-1}\), and each other positive input adds its size to the absolute coordinate.
+
+The kernel satisfies \(K_i(l)\le C\min(l+1,v_i^2/(l+1))\) for \(l\ge0\). Its total mass is \(\Pi_i\le C v_i^2\). At \(z=\exp(-1/(l+1))\), \eqref{earlybound} gives \(H_s(z)\le1+C(l+1)/(s+1)^2\). Bounding the factors up to time \(l\) by their values at one and the later product by this exponential estimate gives \(\sum_{w\le l}K_i(w)\le C(l+1)^2\). Also \(\inf_s r_s>0\): critical nonconstancy gives \(r_0>0\), \(r_{s+1}\ge r_s^m\), and \(q_s\to0\). Differentiating the product and bounding the coefficients of the product with one factor removed by \(K_i/r_s\) gives
+\[
+ l K_i(l)\le b\sum_{x=1}^l K_i(l-x)\sum_{s<i} xA_s(x)/r_s
+ \le C\sum_{w\le l} K_i(w).
+\]
+The inner sum is bounded by \(C\sum_{s\ge0}x(s+1)/(s+x)^3\le C\), splitting at \(s=x\). This proves the claimed bound for \(l\ge1\), while \(K_i(0)\le1\).
+
+For \(p\le2m-1\), with \(A_i^{*0}=\delta_0\), it follows that
+\begin{equation}
+ \sup_{l\ge0}\sum_{i\ge0}v_i^{p-2}(K_i*A_i^{*p})(l)\le C .
+ \label{kerneloccupation}
+\end{equation}
+For \(v_i>l+1\) the summand is at most \(C(l+1)/v_i^2\) by the kernel bound and \(\|A_i\|_1\le C/v_i\). For \(v_i\le l+1\), some coordinate is at least \(l/(p+1)\). A large kernel coordinate costs at most \(Cv_i^2/(l+1)\) before summing the other \(p\) coordinates. A large \(A_i\) coordinate costs \(Cv_i/(l+1)^3\) by \eqref{earlybound}, with remaining mass at most \(Cv_i^2 v_i^{-(p-1)}\). After multiplication by \(v_i^{p-2}\) these two cases cost at most \(C/(l+1)\) each. The term \(l=0\) follows directly. Summing in \(i\) proves \eqref{kerneloccupation}. In the difference of the full and truncated \(j\)-fold convolution in \eqref{earlygradient}, choose one discarded factor and bound the other \(j-1\) by \(A_i\). A discarded initial size \(y\) then contributes at most \(j f_0(y)\) times the summand of \eqref{kerneloccupation} at \(p=j-1,\ l=a+e-y\). Thus the total cost is \(C\sum_{y>B}f_0(y)=o(a^{-3})\) by the finite tilted third moment. This proves \eqref{earlygradient}.
+
+\smallskip\noindent\emph{The signed binary contribution.}
+Consider \(d_{n,k+1}-d_{n,k}\) and set \(w_i=(b/2)r_i^{m-2}\prod_{s=i+1}^{n-1}r_s^b\). In the iteration of \eqref{sourcerec} its binary terms sum exactly to
+\begin{align*}
+ &w_{n-1}F_{n-1}(a+n)-w_0F_0(a)\\
+ &\quad-\sum_{i=0}^{n-2}\big\{w_{i+1}\Delta F_i(a+i+1)
+ +(w_{i+1}-w_i)F_i(a+i+1)\big\}.
+\end{align*}
+Here \(F_i=f_i*f_i\), \(\Delta F_i=F_{i+1}-F_i\), and \(|w_{i+1}-w_i|\le C/v_i^2\) by \eqref{earlybound}. The initial term from the iteration and \(F_0(a)\) are \(o(a^{-3})\), since \(f_0\) and \(f_0*f_0\) have finite third moments. For \(i<\eta n\), all the summands above and the absolute sizes of the terms of order \(j\ge3\) at either target are bounded by a constant times the summands in \eqref{earlygradient}, summed over \(j\le2m,\ e=0,1\). To see this for \(\Delta F_i\), set \(T_i=\sum_{j=2}^m A_i^{*j}\). In coordinates \(i+x\), \(|\Delta f_i|\le A_i(1)\delta_1+Cq_i A_i+CT_i\) and \(f_i+f_{i+1}\le2A_i+CT_i\). Convolving these bounds at \(a-i+1\), the boundary atom moves the argument to \(a-i\) and costs \(O(v_i^{-2})\); the terms from \(q_i A_i\) cost \(O(v_i^{-2})\) and have order at least two; those from \(T_i\) have order at least three. This gives the asserted majorant. The total early error after multiplication by \(n^3\) is therefore at most \(C\eta+o(1)\), uniformly in \(k\).
+
+For \(i\ge\eta n\) we have \(w_i=b/2+O_\eta(n^{-1})\), \(\|\Delta F_i\|_\infty=O_\eta(n^{-4})\) by \(\|\Delta f_i\|_1=O(v_i^{-2})\). The weight differences contribute \(O_\eta(n^{-4})\) in total. For \(j\ge3\), let \(\nabla A_i(x)=A_i(x+1)-A_i(x)\) on all integers. By \eqref{modulus} and the boundary atom, \(\|\nabla A_i\|_1\le C\log(e v_i)/v_i^2\). Consequently \(\|\nabla A_i^{*j}\|_\infty\le \|\nabla A_i\|_1\|A_i\|_\infty\|A_i\|_1^{j-2}=O_\eta(n^{-j-2}\log n)\). Their total spatial difference is \(o_\eta(n^{-3})\). The final endpoint \(F_{n-1}(a+n)\) is \(O(n^{-3})\) uniformly and \(O_k(n^{-4})\) at fixed \(k\), since then the positive sizes in its convolution sum to \(k+2\). These bounds and \eqref{earlygradient} give \(\sup_k n^3|d_{n,k+1}-d_{n,k}|\le C\).
+
+For fixed \(k\), the middle range has a limit with a definite sign and magnitude after integration. With \(s=a-i+1\), \(\eta n\le i\le n-2\), the exact recursion gives
+\[
+ \Delta F_i(a+i+1)
+ = b r_i^{m-2}A_i^{*3}(s)-2 A_i(1)A_i(s-1)+O_\eta(n^{-5}).
+\]
+Indeed \(2f_i*\Delta f_i\) contains the displayed birth and boundary terms. The loss \(1-r_i^b=O_\eta(n^{-2})\) and the convolution powers of order at least four cost \(O_\eta(n^{-5})\). In \(\Delta f_i*\Delta f_i\) the two boundary atoms meet only when \(a=i+1\), which is excluded. The regular part of \(\Delta f_i\) has supremum \(O_\eta(n^{-3})\) and its full variation norm is \(O_\eta(n^{-2})\). This bounds the remaining products.
+
+When \(i/n\to t\in[\eta,1)\), Theorem~\ref{survival} gives \(n^2 A_i(x)=p_t(x/n)+o(1)\) uniformly for \(1\le x\le 2n\), with \(p_t(v)=4e^{-2v/t}/(bt^2)\) for \(v\ge0\). The Riemann sum over the two free positive sizes in \(A_i^{*3}(s)\) has limit \(n^4A_i^{*3}(s)\to p_t^{*3}(1-t)\), where this last convolution is on the real half-line. The boundary product tends after the same scaling to \(p_t(0)p_t(1-t)\). The preceding uniform bounds permit integration by dominated convergence. Thus the scaled signed difference from \(i\ge\eta n\) has a limit depending only on \(\eta\), given by
+\[
+ -\frac b2\int_\eta^1
+ \big[b\,p_t^{*3}(1-t)-2p_t(0)p_t(1-t)\big]\,\dd t .
+\]
+The exponential factor makes the integrand integrable at zero. Letting \(\eta\downarrow0\) in the early bound shows that \(n^3(d_{n,k+1}-d_{n,k})\) converges to a common finite constant for all fixed \(k\).
+
+Finally, \eqref{sourcerec} at \(n+1+k\) differs from the shift \(d_{n,k+1}\) by a transport loss and the new nonlinear source. Their absolute values summed against \(m^{-k}\) are \(O(q_n^2)\): the shifted single-input total is at most \(m q_n\), and the \(j\)-fold source has weighted total at most \(m q_n^j\) before its bounded coefficient. Thus dominated convergence over \(k\) gives a finite limit \(L=\lim n^3(q_{n+1}-q_n)\). Since \(q_n\to0\), telescoping from \(n\) to infinity gives \(n^2q_n\to-L/2\). Theorem~\ref{survival} identifies \(L=-8/b^2\). Its strict negativity gives eventual strict decrease.
+\end{proof}
+
+\section{One-sided closure}
+The ratio \(\Gamma_n=q_n/e_n^2\) compares the survival probability with the square of the generating-function excess at the same generation.
+\begin{theorem}[Closure criteria]\label{closure}
+The convergence \(\Gamma_n\to1\) is equivalent to \(n^2q_n\to c^2\); both imply \(ne_n\to c\).
+Either eventual inequality
+\[
+ \Gamma_n\le1+Cn^{-\delta}\qquad\text{or}\qquad
+ \Gamma_n\ge1-Cn^{-\delta}\qquad(C,\delta>0)
+\]
+also implies \(ne_n\to c\). When both hold,
+\[
+ e_n-c/n=O\big(n^{-1-\delta}+n^{-2}\log n\big),\qquad n^2q_n\to c^2 .
+\]
+\end{theorem}
+\begin{proof}
+Put \(K_n=(e_n-e_{n+1})/e_n^2\). Equation \eqref{rec} and the quadratic bounds on \(A_n\) imply
+\[
+ b\Gamma_n(1-bq_n/2)-\kappa-O(e_n)\le K_n\le b\Gamma_n-\kappa,\qquad
+ \frac1{e_{n+1}}-\frac1{e_n}=\frac{K_n}{1-K_ne_n}.
+\]
+The denominator is positive. If \(\Gamma_n\to1\), the reciprocal increments converge to \(b-\kappa=\kappa\), giving \(ne_n\to c\) and then \(n^2q_n\to c^2\). If \(n^2q_n\to c^2\), then \(n^2A_n\to bc^2\) and Theorem \ref{tails} gives the converse.
+
+Under the upper inequality \(K_n\) is bounded (the exact definition also gives \(K_n\ge-\varphi(e_n)/e_n^2\)). Its reciprocal increment is at most \(\kappa+O(n^{-\delta}+e_n)\). Under the lower inequality, \(K_n/(1-K_ne_n)\ge K_n\) because the difference is \(K_n^2 e_n/(1-K_ne_n)\). Using \(q_n\le e_n/b\) in the lower bound above gives a reciprocal increment at least \(\kappa-O(n^{-\delta}+e_n)\); here \(1-bq_n/2>0\) eventually. Summation, \eqref{known}, and inversion bound the corresponding negative or positive part of \(e_n-c/n\) by a constant times
+\[
+ d_n=n^{-1-\delta}+n^{-2}\log(n+1).
+\]
+Indeed the accumulated reciprocal error is \(O(n^{1-\delta}+\log(n+1))\); the reciprocals being compared are both of order \(n\).
+
+The increments of \(D_n\) differ from \(e_n-c/n\) by \(O(n^{-2})\). Under either hypothesis one sign of these increments is summable. Since \(D_n\) is bounded, the other sign is summable as well, so \(D_n\) converges. In particular, for fixed \(\lambda>1\),
+\(\sum_{N\le k<\lambda N}e_k\to c\log\lambda\).
+For clarity, \eqref{rec} gives \(e_{k+1}-e_k\le B/k^2\) eventually. Summing the resulting bound \(e_k\le e_N+B(\lambda-1)/N\) over \([N,\lambda N)\) yields
+\(\liminf Ne_N\ge c\log\lambda/(\lambda-1)-B(\lambda-1)\).
+On \([N/\lambda,N)\), the bound \(e_k\ge e_N-B\lambda(\lambda-1)/N\) gives
+\(\limsup Ne_N\le c\lambda\log\lambda/(\lambda-1)+B\lambda(\lambda-1)\).
+Rounding interval endpoints costs \(O(1/N)\) in the sums by \eqref{known}. Taking \(\lambda\downarrow1\) proves the limit. The two-sided hypothesis gives the displayed rate and \(\Gamma_n\to1\).
+\end{proof}
+
+\section{The tilted positive law}
+At a fixed generation suppress \(n\), set \(r=\Prob(X=0)\), \(B=e+q\), and let \(Y\) have masses \(p_k=m^k\Prob(X=k)/B\) for \(k\ge1\). The critical identity propagates \cite[eq.~(13)]{CDHLS}, so
+\[
+ \mu=\E Y=\frac{1+e}{bB},\qquad q=B\E[m^{-Y}].
+\]
+Let \(G\) be geometric on the positive integers with mean \(\mu\). For integer \(t\ge0\) write \(R_Y(t)=\E(Y-t)^+\) and \(R_G(t)=\mu(1-1/\mu)^t\), with \(R_G(0)=\mu\).
+\begin{proposition}[Stop-loss representation]\label{stop}
+\[
+ q-e^2=(1+2e+q)B(1-1/m)^2
+ \sum_{s\ge1}m^{-s}\big[R_Y(s+1)-R_G(s+1)\big].
+\]
+Consequently \(R_Y\le R_G\) implies \(q\le e^2\), with equality precisely for \(Y\) geometric under this order. Eventual validity of this order along a trajectory suffices for \(ne_n\to c\).
+\end{proposition}
+\begin{proof}
+The geometric sum gives \(B\E[m^{-G}]=B^2/(1+e+B)\). Thus multiplying \(q-B\E[m^{-G}]\) by \(1+e+B\) gives \(q-e^2\).
+For \(k\ge1\), summing a geometric series and its derivative gives
+\[
+ m^{-k}=(1-1/m)^2\sum_{s\ge0}m^{-s}(s+1-k)^+ .
+\]
+Take expectations for \(Y\) and \(G\) by nonnegativity and subtract. Since \(\E(t-Y)^+=t-\mu+R_Y(t)\) and \(R_Y(1)=R_G(1)=\mu-1\), the difference is the stated sum. All weights are positive. Under the order, equality forces agreement of every stop-loss value, whose first differences determine the tails. The last assertion follows from Theorem \ref{closure}.
+\end{proof}
+
+Primes below denote the next generation. Write \(x=B/r=1/(b\mu-1)\), by \(bB\mu=r+B\). Let \(J\) have probabilities \(w_j=\binom mj x^j/((1+x)^m-1)\), \(1\le j\le m\). If \(S\) is the sum of \(J\) independent copies of \(Y\), independent of \(J\), the next tilted positive law is \((S-1\mid S\ge2)\): in the tilted convolution the \(j\)-summand has weight \(\binom mjr^{m-j}B^j\), and tilting after subtracting one contributes the same factor \(1/m\) to every positive output. In particular
+\begin{equation}
+ p'_k=\frac{\sum_jw_j(p^{*j})_{k+1}}{1-w_1p_1},\qquad
+ \mu'=\frac{\mu\E J-1}{1-w_1p_1}.
+ \label{update}
+\end{equation}
+Thus the first \(K\) masses and the new mean use only \(\mu,p_1,\ldots,p_{K+1}\).
+
+\begin{proposition}[Failure of one-step propagation]\label{counter}
+For every \(m\ge2\) and every real \(\mu\ge2\) there is a critical input with tilted mean \(\mu\) and decreasing mean residual life (in the nonincreasing sense) whose next tilted law satisfies \(R_{Y'}(2)>R_{G'}(2)\), where \(G'\) is geometric of mean \(\mu'\).
+\end{proposition}
+\begin{proof}
+Give \(Y\) mass \(d=1/(\mu-1)\) at 2 and the remaining mass to \(2+H\), where \(H\sim\Geom(d)\) on the positive integers. Then \(\E Y=\mu\). The conditional means \(\E[Y-t\mid Y>t]\) are \(\mu\) at zero and \(\mu-1\) for every subsequent integer where defined, by memorylessness. They imply \(R_Y(t+1)\le(1-1/\mu)R_Y(t)\) since \(R_Y(t)\le\mu\Prob(Y>t)\). Hence \(R_Y\le R_G\). With \(s=\E m^{-Y}\), take \(B=(b\mu-1+s)^{-1}\), \(r=(b\mu-1)B\) and \(\Prob(X=k)=Bp_km^{-k}\) for \(k>0\). These are the unique probabilities with this tilted law satisfying normalization and criticality.
+
+Here \(p_1=0\), \(p_2=d\). By \eqref{update}, \(p'_1>1/\mu'\) is equivalent to \(w_1(\mu\E J-1)>\mu-1\). Substitute \(\E J=mx(1+x)^{m-1}/((1+x)^m-1)\) to reduce this to \(P_m(x)>0\), where
+\[
+ P_m(x)=mx^2[(1+x)^m+m-1]-(1-(m-2)x)[(1+x)^m-1]^2 .
+\]
+For \(m=2\) this is \(x^4\). For \(m\ge3\) the coefficients through degree 3 vanish and that at degree 4 is \(m^2(m-1)(5m-7)/12>0\), by expansion. For \(5\le j\le2m+1\) the coefficient is
+\[
+ m\binom m{j-2}+2\binom mj-2(m-2)\binom m{j-1}
+ +\binom{2m}{j-1}\frac{(m-1)j-2m-1}{j}.
+\]
+Use zero for out-of-range binomials. If \(j\le m+1\), the ratio \(\binom{2m}{j-1}/\binom m{j-1}\ge2^{j-1}\) by the product formula. Also \((m-1)j-2m-1=(m-2)(j-2)+(j-5)\) and \(2^{j-1}(j-2)\ge2j\). The last term therefore dominates the negative term. For \(j>m+1\) the negative term vanishes and all others are nonnegative. Hence \(P_m(x)>0\) for \(x>0\). Finally \(R_{Y'}(2)=\mu'-2+p'_1\); the same identity for \(G'\) proves the strict inequality.
+\end{proof}
+
+\begin{lemma}[Mean increment]\label{mean}
+Write \(a=1/\mu\) and \(u=\mu p_1-1\). Uniformly for bounded \(u\), as \(a\downarrow0\),
+\[
+ \mu'-\mu=\tfrac12+u+
+ a\left[\frac{m+1}{12b}+u+u^2\right]+O(a^2).
+\]
+Thus if \(\sup_n|u_n|<\infty\), then \(\mu_n=n/2+\sum_{k<n}u_k+O(\log n)\).
+\end{lemma}
+\begin{proof}
+Subtract \(\mu\) in \eqref{update}. The numerator of the difference is \((\E J-1)/a-1+w_1(1+u)\); its denominator is \(1-aw_1(1+u)\).
+Set \(N(x)=((1+x)^m-1)/(mx)\). Then \(w_1=1/N(x)\), \(\E J=1+xN'(x)/N(x)\), \(x=a/(b-a)\).
+Expanding \(N=1+bx/2+b(b-1)x^2/6+O(x^3)\) gives
+\(w_1=1-a/2+O(a^2)\) and \((\E J-1)/a=1/2+(m+1)a/(12b)+O(a^2)\).
+Multiplication by \(1+a(1+u)+O(a^2)\) gives the formula. The denominators stay uniformly away from zero near \(a=0\) for \(u\) in any fixed bounded interval, giving a uniform remainder. By \eqref{known} and \(e\le B\le(1+1/b)e\), \(\mu_n\asymp n\); summing the bounded multiples of \(a_n\) proves the last estimate.
+\end{proof}
+
+\subsection{The logarithmic correction for deterministic offspring}
+\begin{theorem}\label{fourthlog}
+Suppose in addition that \(\E[X_0^4m^{X_0}]<\infty\). Put \(d_m=(m+1)/(12b)\), \(E_m=-5d_m/2\). There is a finite constant \(C_\mu\), depending on the initial law, such that
+\begin{align*}
+ \mu_n&=n/2-3d_m\log n+C_\mu+o(1),\\
+ e_n&=\frac{2}{bn}+\frac{12d_m\log n-4C_\mu}{bn^2}+o(n^{-2}),\\
+ q_n&=\frac4{b^2n^2}
+       +\frac{48d_m\log n-16C_\mu-20d_m}{b^2n^3}+o(n^{-3}).
+\end{align*}
+Moreover \(n(\Gamma_n-1)\to-5d_m\), so \(q_n<e_n^2\) eventually.
+\end{theorem}
+\begin{proof}
+\emph{Fourth moment and entry into a weighted neighborhood.}
+Write \(A_i(k)=m^k\Prob(X_i=k)\) for \(k\ge1\), \(M_{r,i}=\sum k^r A_i(k)\). The moment limits in the proof of Theorem~\ref{amplitude} give \(M_{2,i}/i\to1/b\) and \(\Pi_i/i^2\to P_*>0\). Indeed \(K(t)=t,\ P(t)=K(t)^2/w(t)=3t^2/2\) for every subsequential moment limit there, and the third centered moment is asymptotic to \(D_*\Pi_i\). Put \(S=\sum_{j=1}^m X_{i,j}\). Expanding \(m M_{4,i+1}=\E[m^S(S-1)^4]-r_i^m\) gives
+\[
+ M_{4,i+1}=G_i^b M_{4,i}+3bG_i^{m-2}M_{2,i}^2+O(i+1).
+\]
+The multiplier of \(M_{3,i}\) is \(4G_i^{m-2}(b M_{1,i}-G_i)=0\); the remaining mixed terms contain at most one second moment and bounded first moments. Divide by \(\Pi_{i+1}\) and sum to obtain \(M_{4,i}/i^3\to3/b\). This equals \(\int_0^\infty x^4(4/b)e^{-2x}\,\dd x\). Thus \(x^4\) is uniformly integrable under the weakly convergent measures \(i\sum A_i(k)\delta_{k/i}\) of Theorem~\ref{survival}, by testing bounded continuous truncations of \(x^4\).
+
+There is also a pointwise bound \(A_i(k)\le C(i+1)^2/(i+k)^4\). In the proof of \eqref{earlybound} the absolute-coordinate fourth moment is \(O((i+1)^3)\), since \((i+k)^4\le8(i^4+k^4)\). In a nonlinear source there is at least one more positive input, so its fourth moment is \(O((i+1)^2)\). The common positive envelope on a dyadic block of size \(L\) has fourth moment \(O(L^3)\) and mass \(O(1/L)\). Selecting the largest coordinate in each tuple and counting it at most once as in \eqref{earlybound} bounds a block by \(CL^2/(i+k)^4\). The initial term and time-zero source have finite fourth moments. Summing the block bounds proves the assertion.
+
+At one generation write \(p_k=A_i(k)/B_i,\ a=1/\mu_i,\ g_k=a(1-a)^{k-1},\ h_k=p_k-g_k\). Let \(v(z)=az/[1-(1-a)z]\), \(H(z)=\sum h_kz^k\), and \(K=H/(1-v)^2\). Since \(\sum h_k=\sum kh_k=0\), coefficient extraction gives
+\begin{equation}
+ K_k=h_k+2a\sum_{j<k}h_j+a^2\sum_{j<k}(k-1-j)h_j
+ =h_k-2a\sum_{j\ge k}h_j+a^2\sum_{j\ge k}(j+1-k)h_j .
+ \label{fourthtransform}
+\end{equation}
+Theorems~\ref{amplitude} and~\ref{survival} give \(B_i\sim2/(bi)\) and \(a_i=bB_i/G_i\sim2/i\). The local limit therefore gives \(\sup_{ak\le R}|h_k|/a\to0\) for each finite \(R\). The fourth-moment results imply
+\[
+ |h_k|/a\le C(1+ak)^{-4},\qquad
+ \sum_{k\ge1}(1+ak)^4 |h_k|\longrightarrow0 .
+\]
+For the sum restrict first to \(ak\le R\), and then use uniform integrability for \(p\) and the geometric exponential tail for \(g\).
+Define the norm on sequences supported on the positive integers by
+\[
+ \mathcal N_a(f)=a^{-1}\sup_{k\ge1}(1+ak)^3|f_k|
+                 +\sum_{k\ge1}(1+ak)^2|f_k| .
+\]
+Then \(\mathcal N_a(K)\to0\). On \(ak\le R\) apply the first representation in \eqref{fourthtransform}. For \(ak>R\) the direct term of the supremum costs \(C/(1+R)\); the two tail terms there cost at most \(C\sum_{j\ge k}(1+aj)^4|h_j|\). For the sum in the norm interchange the tail sums with \(\sum_k\): each \(|h_j|\) is counted with total weight at most \(C(1+aj)^4\).
+
+\smallskip\noindent\emph{The transformed recursion.}
+Write \(a'=1/\mu_{i+1}\), \(w=w_1\), \(D=1-wp_1\), \(J_*=\sum_jjw_j\), and \(x=a/(b-a)\), using the weights of \eqref{update}. Set \(\beta=a'/a-1=D/(J_*-a)-1\) and \(u=h_1/a=K_1/a\). For the polynomials
+\[
+ W(t)=\sum_{j=1}^m w_j t^j,\quad V(t)=[a+(1-a)t]W(t)/t,\quad
+ T(t)=(1+\beta t)^2(1+xt)^b ,
+\]
+define
+\[
+ U(t)=\frac{(1+\beta t)^2[V(t)-wp_1]-D(1+\beta)t(1+\beta t)}
+ {(1-t)^2}+wh_1,\qquad
+ C(t,H)=\sum_{j=2}^m W^{(j)}(t)H^{j-2}/j! .
+\]
+The numerator in \(U\) vanishes to second order at one by \(V(1)=1,\ V'(1)=J_*-a=D/(1+\beta)\), and \(U(0)=0\). Multiplying \eqref{update} by the new transform and expanding \(W(v+H)\) gives
+\begin{align*}
+ D K^+={}&w(K/z-h_1)+w[T(v)-1]K/z+U(v)\\
+ &+(1+\beta v)^2 KH\,C(v,H)/z .
+\end{align*}
+Here \(W'(v)=w(1+xv)^b\), and \(K/z-h_1\) is the shift \(SK=(K_{k+1})_{k\ge1}\). For \(|u|\le1/8\), expansion in \(a\), coefficientwise in the bounded-degree polynomials, yields
+\[
+ T-1=O(a|u|+a^2),\qquad
+ U(t)=a^2(u^2-d_m)t+O(a^3).
+\]
+For the second expansion the order-\(a\) term before division is \(-au(1-t)^2\). Its constant quotient cancels with \(wh_1\) to first order. At order \(a^2\) the numerator has degree at most three and its cubic coefficient is \((m-2)/(6b)-(1/2+u)+(1/2+u)^2=u^2-d_m\), using \(w_2=a/2+O(a^2)\), \(w_3=(m-2)a^2/(6b)+O(a^3)\) (zero for \(m=2\)), and \(\beta=-(1/2+u)a+O(a^2)\). Divisibility and \(U(0)=0\) give the stated polynomial. All denominators are bounded away from zero near \(a=0\).
+
+Let \(c_i=w/D\), and write the exact recursion in the form
+\begin{equation}
+ K_{i+1}=c_iSK_i+L_i+R_i,\qquad
+ L_i=D_i^{-1} U_i^0(v_i),\quad U_i^0=U_i\big|_{p_1=a_i}.
+ \label{fourthshift}
+\end{equation}
+Only the polynomial is evaluated at \(p_1=a_i\) in \(L_i\). The external \(D_i\) is the true denominator. For \(X=\mathcal N_a(K)\le1/8\), and \(a'\le a\) at large \(i\) by Lemma~\ref{mean}, the estimates just obtained give
+\begin{align*}
+ \mathcal N_{a'}(L_i+R_i)&\le C[a^2+(a|u|+a^2)X+aX^2],\\
+ \mathcal N_{a'}(R_i)&\le C[(a|u|+a^2)X+aX^2+a^2u^2+a^3].
+\end{align*}
+Indeed the weighted sum norm is submultiplicative; in the supremum norm split any convolution at \(k/2\) and use \(\sum_{j\ge0}(1+aj)^{-3}\le C/a\). These give \(\mathcal N_a(f*g)\le C\mathcal N_a(f)\mathcal N_a(g)\) for positive-index sequences. Fixed powers \(v^j,\ j\ge1\), have uniformly bounded norm by the negative binomial formula. The identity \(H=(1-v)^2K\) therefore gives \(\mathcal N_a(h)\le CX\). The polynomial \(C(v,H)\) is an operator of norm \(O(a)\) since \(\sum_{j\ge2}w_j=O(a)\). Shifting left in the positive coefficients only reduces both weights, and the change of scale costs at most \(a/a'=1+O(a)\). These facts also apply to a constant polynomial term acting by the identity.
+
+Fix \(1/2<\alpha<1\). Eventually \(0<\mu_{i+1}-\mu_i<1\), and this increment tends to \(1/2\) by \(u_i\to0\) and Lemma~\ref{mean}. Hence \((1+a'k)/(1+a(k+1))\le a'/a\). Both terms of \(\mathcal N\) gain the factor \((a'/a)^2\) under the spatial shift. For \(\mathcal N(K)/a^\alpha\) its full multiplier is
+\[
+ c_i(a'/a)^{2-\alpha}
+ =\frac{w}{J_*-a}(a'/a)^{1-\alpha}\le1-\lambda a
+\]
+for some \(\lambda>0\), because \(w=1-a/2+O(a^2),\ J_*-a=1-a/2+O(a^2)\). Since \(X_i\to0\), the terms \(C(a|u|+a^2)X+CaX^2\) absorb at most \(\lambda a/2\) of this contraction after normalization. The forcing is \(O(a^{2-\alpha})=O(a)\). Induction gives \(X_i=O(a_i^\alpha)\) and thus
+\begin{equation}
+ |R_i(j)|\le C a_i^{2+2\alpha}(1+a_i j)^{-3},\qquad
+ \sum_j(1+a_i j)^2 |R_i(j)|\le C a_i^{1+2\alpha}.
+ \label{fourtherrors}
+\end{equation}
+
+\smallskip\noindent\emph{Summation along the shifts.}
+Write \(P_{j,n}=\prod_{i=j}^{n-1}c_i\). The original tilted convolution gives \(c_i=r_i^bB_i/B_{i+1}\). From \(B_i=G_i/(b\mu_i)\) and \(\sum_{s\ge i}q_s=O(1/i)\),
+\[
+ P_{i,n}=(\mu_n/\mu_i)(1+O(1/i))\asymp n/i .
+\]
+Fix a sufficiently large starting generation \(l\). Iterating \eqref{fourthshift}, let \(G_{n,k}^*=\sum_{i=l}^{n-1}P_{i+1,n}L_i(n+k-i-1)\). Then
+\begin{equation}
+ \sup_{k\ge1} n^2|K_{n,k}-G_{n,k}^*|\longrightarrow0,\qquad
+ \sum_{n>l} n|K_{n,1}-G_{n,1}^*|<\infty .
+ \label{fourthsum}
+\end{equation}
+For the first bound put \(Q=n+k\). From \eqref{fourtherrors}, the \(i\)-th normalized remainder is bounded by \(Ci^{-2\alpha}\), using \(1+a_i(Q-i-1)\ge cQ/i\) at the indicated indices. For fixed \(i\), \(K_i(j)=o_i(j^{-3})\) follows from \eqref{fourthtransform} and its finite fourth moment. Thus \(R_i(j)=o_i(j^{-3})\) by \eqref{fourthshift}, since \(L_i\) has an exponential tail. This makes each fixed-\(i\) normalized remainder vanish uniformly over \(k\), and also disposes of the initial term. The summable majorant proves the first assertion. For the second, the initial term costs \(C_l\sum j^2|K_l(j)|<\infty\). The sum of all remainder costs is at most \(C\sum_{i\ge l}i\sum_j(1+a_i j)^2|R_i(j)|<\infty\) by \eqref{fourtherrors} and \(2\alpha>1\).
+
+For \(j\ge1\), the polynomial expansion at \(u=0\) gives
+\[
+ L_i(j)=D_i^{-1}\{-d_m a_i^3(1-a_i)^{j-1}
+                   +O(a_i^4e^{-c_0 a_i j})\},\qquad c_0>0.
+\]
+All fixed positive powers of \(v_i\) have coefficients \(O(a_i e^{-c_0a_i j})\). Using \(a_i\sim2/i\) first shows \(\sup_k|G_{n,k}^*|=O(n^{-2})\). For each fixed \(k\), the Riemann sum in \(i/n\) gives
+\[
+ n^2G_{n,k}^*\longrightarrow
+ -8d_m\int_0^1 t^{-4}e^{2-2/t}\,\dd t=-10d_m=4E_m .
+\]
+The portion \(i<\epsilon n\) is controlled by the exponential at \(n/i\); the integral is evaluated by \(v=1/t-1\). Thus \(\sup_k |K_{n,k}|=O(n^{-2})\). Recovering \(h=(1-v)^2K\) shows \(\sup_k|h_{n,k}|=O(n^{-2})\) and \(h_{n,k}/a_n^2\to E_m\) at each fixed site: each extra convolution uses at most \(k\) coefficients of size \(O(a_n)\). In particular \(u_n=O(1/n)\), so Lemma~\ref{mean} yields \(\mu_n=n/2+O(\log n)\).
+
+For the phase, the same geometric sum at \(k=1\) now gives \(G_{n,1}^*=-10d_m/n^2+O(\log n/n^3)\). To quantify the replacement, use \(a_i=2/i+O(\log i/i^2)\), \(P_{i+1,n}/D_i=(n/i)[1+O(\log i/i+\log n/n)]\). With \(Q=n+1\), the absolute error in replacing the exact sum by \(-8d_m n\sum_{i=l}^{n-1}i^{-4}e^{2-2Q/i}\) is bounded by
+\[
+ Cn\sum_{i=l}^{n-1}i^{-4}e^{-c_0Q/i}
+ \left(\frac{\log i}{i}+\frac{\log n}{n}+\frac{Q\log i}{i^2}\right)
+ =O(\log n/n^3).
+\]
+Here the last term bounds the error in the exponent, and grouping \(i\) in dyadic intervals proves the estimate. The Riemann sum for \(t^{-4}\exp(2-2/t)\) has error \(O(1/n)\), since its derivative is bounded on \([0,1]\); changing \(Q=n+1\) to \(n\) has the same relative cost. In Lemma~\ref{mean} the error in replacing \(u_n=K_{n,1}/a_n\) by \(-5d_m/n\) is therefore absolutely summable by \eqref{fourthsum}. All remaining errors after subtracting \(1/2-3d_m/n\) from the increment are \(O(\log n/n^2)\). This proves the existence of \(C_\mu\).
+
+Finally, with \(\sigma=\sum m^{-k}p_k\) and \(\sigma_0=a/(b+a)\), dominated convergence gives \(\sigma-\sigma_0=E_m a^2/b+o(a^2)\). By \(B=(b/a-1+\sigma)^{-1}\) we have \(e=B(1-\sigma)=a/b+O(a^3)\). The identity \(q-e^2=(1+e+B)B(\sigma-\sigma_0)\) from Proposition~\ref{stop} gives \(\Gamma=1+E_m a+o(a)\). Taking reciprocals in the expansion of \(\mu_n\) and multiplying \(e_n^2\) by \(\Gamma_n\) proves the stated coefficients.
+\end{proof}
+
+\begin{theorem}[The one-generation difference through order \(n^{-4}\)]\label{fourthstep}
+Under the assumptions of Theorem~\ref{fourthlog}, with the same \(d_m\) and \(C_\mu\),
+\[
+ q_{n+1}-q_n=-\frac8{b^2n^3}
+ +\frac{-144d_m\log n+48C_\mu+12+108d_m}{b^2 n^4}
+ +o(n^{-4}).
+\]
+\end{theorem}
+\begin{proof}
+We estimate the spatial difference of the tilted positive law directly. Use
+\(\nabla f(j)=f(j+1)-f(j)\) for \(j\ge1\), and put
+\(\ell_s(j)=(1+aj)^{-s}\) at the generation under consideration.
+The proof of Theorem~\ref{fourthlog} gives
+\[
+ |K_i(j)|+|h_i(j)|\le C a_i^2\ell_3(j).
+\]
+Indeed in the proof of \eqref{fourthsum} the normalized remainder bound
+is \(Ci^{-2\alpha}(n/(n+k))^3\) for each source time \(i<n\);
+the same spatial factor bounds the initial term. The geometric sum is
+\(O(n\sum_{i<n}i^{-4}e^{-c(n+k)/i})=O(n/(n+k)^3)\).
+Convolution by \(1-2v+v^2\) preserves this bound. Thus
+\(\|h_i\|_1+\|K_i\|_1=O(a_i)\); the fourth-moment pointwise bound for
+\(A_i\) in that theorem also gives \(|h_i(j)|\le C a_i\ell_4(j)\).
+
+Write \(Z_i=\sup_{j\ge1}|\nabla K_i(j)|/\ell_4(j)\). This is finite at
+each fixed \(i\). In fact \eqref{fourthtransform} gives
+\[
+ \nabla K_i(j)=\nabla h_i(j)+2a_i h_i(j)-a_i^2\sum_{v\ge j}h_i(v)
+             =o_i(j^{-4}),
+\]
+since \(\sum j^4|h_i(j)|<\infty\).
+We claim for the remainder in \eqref{fourthshift} that
+\begin{equation}
+ |\nabla R_i(j)|\le C(a_i^2 Z_i+a_i^5)\ell_4(j),\qquad j\ge1 .
+ \label{fourthstepR}
+\end{equation}
+The following splitting explains why a fourth spatial weight is available
+for differences. For sequences \(f,g\) on the positive integers, fix
+\(L=\lfloor j/2\rfloor\). In each of \((f*g)(j)\) and \((f*g)(j+1)\)
+sum first over first coordinates \(x\le L\), then over second coordinates
+\(y\le j-L-1\). Subtraction puts a difference on the larger coordinate
+and leaves just \(f(L+1)g(j-L)\). Thus a large-coordinate difference
+bounded by \(V\ell_4\) contributes at most \(16V\ell_4(j)\) times the
+other factor's total absolute mass. This identity applies also for \(j=1\).
+
+For each fixed positive power \(v^r\) the coefficients on \(j\ge1\)
+are bounded by \(Ca e^{-caj}\) and their differences by \(Ca^2e^{-caj}\).
+The latter follows from \(\nabla[v^r]_j=a[v^{r-1}-v^r]_j\), where
+brackets denote coefficient extraction. Apply the splitting to
+\(h=(1-v)^2K\): the mass of \(K\) is \(O(a)\), and the middle product
+is \(O(a^3\ell_4(j))\) by the exponential factor. Hence
+\(|\nabla h(j)|\le C(Z_i+a^3)\ell_4(j)\).
+In the linear term of the transformed recursion the kernel \(T(v)-1\)
+has zero constant coefficient and is a finite sum of positive powers of
+\(v\) with coefficients \(O(a^2)\), since \(u=O(a)\).
+Its mass, positive-site coefficients and differences are therefore bounded
+by \(Ca^2,\ Ca^3e^{-caj},\ Ca^4e^{-caj}\), respectively. The splitting
+bounds the difference of its convolution with \(K\) by
+\(C(a^2 Z_i+a^5)\ell_4(j)\).
+For the nonlinear product \(K*h\) it gives
+\(C(a Z_i+a^4)\ell_4(j)\); the middle product here is
+\(O(a^4\ell_3(\lfloor j/2\rfloor)^2)=O(a^4\ell_4(j))\).
+The remaining factor \((1+\beta v)^2 C(v,H)\) has coefficient bounds
+\(Ca(\delta_0+a\ell_4)\), by \(|h|\le Ca\ell_4\), the finite polynomial
+expression and \(\ell_4*\ell_4\le C\ell_4/a\).
+Convolving a difference with this kernel preserves its fourth weight
+and gains a factor \(O(a)\); there is no boundary term as
+\((K*h)(0)=(K*h)(1)=0\). The geometric difference \(U-U^0\)
+has zero constant coefficient and coefficients \(O(a^3)\) as a polynomial
+in \(v\), so its spatial difference is \(O(a^5e^{-caj})\).
+The left shifts in \eqref{fourthshift} sample \(j+1\), and \(D_i\) is
+bounded away from zero. These estimates prove \eqref{fourthstepR}.
+
+For the geometric term, the same coefficient difference identity gives
+\[
+ \nabla L_i(j)=D_i^{-1}
+ \{d_m a_i^4(1-a_i)^{j-1}+O(a_i^5e^{-c a_i j})\}.
+\]
+Iterate \eqref{fourthshift} from a fixed large generation \(l\), now
+for differences. At target \((n,k)\), each source is evaluated at
+\(j=n+k-i-1\), where \(1+a_i j\ge c(n+k)/i\), and is multiplied by
+\(P_{i+1,n}\le Cn/i\). The initial difference and the geometric sum
+are \(O_l(n/(n+k)^4)\); for the latter sum use
+\(\sum_{i\le n}i^{-5}e^{-c(n+k)/i}\le C(n+k)^{-4}\), by splitting
+into dyadic ranges. Applying \eqref{fourthstepR} gives
+\[
+ Z_n\le C_l n^{-3}\Big(1+\sum_{i=l}^{n-1}i Z_i\Big).
+\]
+The parenthesis at \(n+1\) is at most its value at \(n\) times
+\(1+C_l/n^2\); the product of these factors is bounded. Consequently
+\(Z_i=O(a_i^3)\) and \(|\nabla R_i(j)|\le C a_i^5\ell_4(j)\).
+For each fixed \(i\), \(\nabla R_i(j)=o_i(j^{-4})\) by
+\eqref{fourthshift}, the fixed-generation tail proved above and the
+exponential tail of \(L_i\). In the iterated difference the absolute
+contribution of each such source, multiplied by \(n^3\), is bounded by
+\(C/i^2\), and tends to zero at fixed \(i,k\). The initial difference
+has zero limit as well. For fixed \(k\), the geometric terms now give
+\[
+ \frac{\nabla K_n(k)}{a_n^3}\longrightarrow
+ 2d_m\int_0^1 t^{-5}e^{-2(1/t-1)}\,\dd t=\frac{19}{4}d_m .
+\]
+Here \(a_i\sim2/i,\ D_i\to1,\ P_{i+1,n}\sim n/i\) uniformly on
+\(\epsilon n\le i<n\); the omitted part tends to zero as
+\(\epsilon\downarrow0\) by the exponential bound on each dyadic range.
+The error \(O(a_i^5 e^{-ca_i j})\) sums to \(O(n^{-4})\).
+The identity
+\[
+ \nabla h(k)=\nabla K(k)-2aK(k)+3a(v*K)(k)-a(v^2*K)(k)
+\]
+follows by multiplying generating functions by \(1-(1-a)z\).
+Theorem~\ref{fourthlog} gives \(K_n(k)/a_n^2\to E_m\); both convolutions
+in the last display are \(O_k(a^3)\) for fixed \(k\).
+Thus \(\nabla h_n(k)/a_n^3\to S_m=19d_m/4-2E_m=39d_m/4\), with
+\(\sup_k|\nabla h_n(k)|\le C a_n^3\) by the splitting estimate.
+
+Finally \(B=(b/a-1+\sum m^{-k}p_k)^{-1}
+=a/b+a^2/b^2+O(a^3)\). The geometric contribution to
+\(\sum m^{-k}\nabla p_k\) is \(-a^2/(b+a)\), and dominated convergence
+gives \(S_m a^3/b+o(a^3)\) from \(\nabla h\). Consequently
+\[
+ \sum m^{-k}\nabla A_n(k)=-a^3/b^2+S_m a^4/b^2+o(a^4).
+\]
+To retain the full correction from the original recursion, put
+\(r=1-q_n\). The single-input transport loss is
+\((r^b-1)\sum m^{-k} A_n(k+1)=-b q_n^2+O(a^5)\), using the last
+display. The terms with at least two positive inputs have weighted sum
+\(\sum_{j=2}^m\binom mj r^{m-j}q_n^j
+=mb q_n^2/2+O(a^6)\): all their sizes sum to at least two.
+Since \(q_n\sim a^2/b^2\), this proves
+\[
+ q_{n+1}-q_n=-\frac{a^3}{b^2}
+ +\left(S_m+\frac{m-2}{2b}\right)\frac{a^4}{b^2}+o(a^4).
+\]
+Insert \(a=2/n+(12d_m\log n-4C_\mu+o(1))/n^2\) from
+Theorem~\ref{fourthlog}; the constant simplifies using
+\(48d_m+8(m-2)/b=12\).
+\end{proof}
+
+\paragraph{The remainder after the signed binary contribution.}
+For \(2\le j\le m\) define the contribution of \(j\) positive inputs to the weighted spatial difference by
+\[
+ H_{j,n}=\sum_{k\ge1}m^{-k}\sum_{i=0}^{n-1}
+ \frac1m\binom mj r_i^{m-j}\!
+ \left(\prod_{v=i+1}^{n-1}r_v^b\right)
+ \nabla(A_i^{*j})(n+k-i).
+\]
+Here \(b=m-1\), \(A_i(k)=m^k\Prob(X_i=k)\), \(r_i=1-q_i\), and \(\nabla f(s)=f(s+1)-f(s)\). Under the fourth-moment hypothesis one has
+\begin{equation}
+ (q_{n+1}-q_n)-H_{2,n}=-\frac{20(m-2)}{b^3 n^4}+o(n^{-4}).
+ \label{fourthbinaryremainder}
+\end{equation}
+Thus Theorem~\ref{fourthstep} also determines the logarithmic term and constant in the signed binary contribution itself.
+
+To prove the estimate, write \(v_i(k)=a_i(1-a_i)^{k-1}\). For each fixed \(j\ge3\), the difference
+\(A_i^{*j}-B_i^j v_i^{*j}\) is \(B_i^j\) times a sum of convolutions, each containing one \(h_i=p_i-v_i\) and \(j-1\) factors chosen from \(p_i,v_i\). By the proof of Theorem~\ref{fourthstep}, at large \(i\) the mass norm, the positive-site bound and the interior difference bound for \(h_i\) are \(O(a_i),\,O(a_i^2\ell_3),\,O(a_i^3\ell_4)\), respectively, where \(\ell_s(x)=(1+a_i x)^{-s}\). For \(p_i,v_i\) these bounds are \(1,\,O(a_i\ell_3),\,O(a_i^2\ell_4)\). Splitting a convolution at its midpoint as in that theorem preserves the three bounds for the factor containing \(h_i\); the product of the two midpoint values is \(O(a_i^3\ell_4)\). Since \(B_i=O(a_i)\), this gives
+\[
+ \left|\nabla(A_i^{*j}-B_i^jv_i^{*j})(s)\right|
+ \le C_j a_i^{j+3}(1+a_i s)^{-4}\qquad(s\ge1).
+\]
+At \(s=n+k-i\), after multiplication by \(n^4\), the right hand side is at most \(C(i+1)^{1-j}\), since \(a_i\asymp1/(i+1)\). At each fixed \(i\) the scaled difference tends to zero uniformly in \(k\), because \(A_i^{*j}\) and \(v_i^{*j}\) have finite fourth moments. These observations control the finitely many early indices as well. The coefficients in \(H_{j,n}\) are bounded. Summing the majorant proves that replacing \(A_i^{*j}\) by \(B_i^jv_i^{*j}\) costs \(o(n^{-4})\) in \(H_{j,n}\).
+
+The geometric coefficients are \(\binom{s-1}{j-1}a_i^j(1-a_i)^{s-j}\) for \(s\ge j\), and zero for \(s<j\). Subtracting adjacent coefficients, using \(a_i\sim2/i\) and \(B_i\sim2/(bi)\), gives the bound
+\[
+ \big|B_i^j\nabla(v_i^{*j})(n+k-i)\big|
+ \le C(i+1)^{-j-2} e^{-c(n+k)/(i+1)}
+\]
+for all large \(i\); fixed earlier geometric laws have exponential or finite support. The sum over \(i<n\) is \(O(n^{-j-1})\), by splitting into dyadic intervals in \(i\). For \(j\ge4\) it is \(o(n^{-4})\). For \(j=3\), fixed \(k\), and \(i/n\to t\in(0,1)\), the same coefficient formula yields
+\[
+ n^5 B_i^3\nabla(v_i^{*3})(n+k-i)\longrightarrow
+ (p_t^{*3})'(1-t),\qquad p_t(x)=\frac4{bt^2}e^{-2x/t}\quad(x\ge0),
+\]
+with convolution on the real half-line. The coefficient in the time sum tends to \(b(m-2)/6\). The exponential bound controls the part \(i<\eta n\) uniformly as \(\eta\downarrow0\), and also bounds the entire scaled sum uniformly in \(k\). Since \(\sum_{k\ge1}m^{-k}=1/b\), the cubic contribution for \(m\ge3\) satisfies
+\[
+ \lim_{n\to\infty} n^4 H_{3,n}
+ =\frac{m-2}{6}\int_0^1(p_t^{*3})'(1-t)\,\dd t
+ =-\frac{28(m-2)}{b^3}.
+\]
+Indeed \(p_t^{*3}(x)=(4/b)^3 t^{-6}x^2 e^{-2x/t}/2\). With \(y=(1-t)/t\), the integral becomes \((4/b)^3\int_0^\infty(1+y)^3(y-y^2)e^{-2y}\,\dd y=-168/b^3\). For \(m=2\) the cubic contribution is absent and its displayed limiting value is zero.
+
+Finally put \(S_n=\sum_{k\ge1}m^{-k}\nabla A_n(k)\). The transported initial term in \(S_n-\sum_{j=2}^m H_{j,n}\) is \(o(n^{-4})\), since \(x^4 A_0(x)\to0\). The last generation gives the exact correction
+\[
+ q_{n+1}-q_n-S_n
+ =(r_n^b-1)\sum_{k\ge1}m^{-k}A_n(k+1)
+  +\sum_{j=2}^m\binom mj r_n^{m-j}q_n^j .
+\]
+The shifted mass sum is \(q_n+S_n\sim q_n\) by Theorem~\ref{signedstep} and its spatial difference bound. The two terms therefore total \([\binom m2-b]q_n^2+O(q_n^3)+o(q_n^2)\), with scaled limit \(8(m-2)/b^3\) by Theorem~\ref{survival}. Adding the cubic limit proves \eqref{fourthbinaryremainder}.
+
+\subsection{Survival corrections determined by the initial tilted tail}
+\begin{theorem}[Propagation of the initial tilted tail]\label{tailcorrection}
+Write \(A_i(j)=m^j\Prob(X_i=j)\) for \(j\ge1\) and
+\(\overline A_i(k)=\sum_{j\ge k}A_i(j)\). Suppose that for some
+\(0<\theta\le1\),
+\[
+ k^{3+\theta}\overline A_0(k)\longrightarrow L\in[0,\infty).
+\]
+Put \(P_*=\lim_{n\to\infty}\Pi_n/n^2>0\),
+\(H_\theta=2bP_*L/(2+\theta)\), and \(d_m=(m+1)/(12b)\), where \(b=m-1\).
+If \(0<\theta<1\), then
+\[
+ q_n=\frac{4}{b^2n^2}
+ -\frac{2(3+\theta)H_\theta}{(1-\theta)b^2n^{2+\theta}}
+ +o(n^{-2-\theta}).
+\]
+If \(\theta=1\), then
+\[
+ q_n=\frac{4}{b^2n^2}
+ +\frac{48d_m-8H_1}{b^2}\frac{\log n}{n^3}
+ +o\!\left(\frac{\log n}{n^3}\right).
+\]
+In particular, a finite tilted moment of order \(3+\eta\), \(0<\eta<1\),
+gives \(q_n-4/(b^2n^2)=o(n^{-2-\eta})\).
+The coefficient \(4(m+1)/b^3\) holds whenever
+\(\overline A_0(k)=o(k^{-4})\).
+\end{theorem}
+\begin{proof}
+The tail bound implies a finite tilted third moment by summation by parts.
+We use \(a_i=1/\mu_i\), the geometric law \(g_i\), the discrepancy
+\(h_i=p_i-g_i\), and the transform \(K_i\) of \eqref{fourthtransform}.
+Theorems~\ref{amplitude} and~\ref{survival} give
+\(B_i\sim2/(bi)\), \(a_i\sim2/i\), and the third-moment calculation in
+Theorem~\ref{amplitude} gives \(\Pi_i/i^2\to P_*>0\), as in the proof of
+Theorem~\ref{fourthlog}.
+
+\smallskip\noindent\emph{The tail at each fixed generation.}
+Set \(s=3+\theta\) and \(F_i=r_i\delta_0+A_i\), of mass \(G_i=1+e_i\).
+For \(k\ge1\), the tilted recursion gives
+\(\overline A_{i+1}(k)=m^{-1}\sum_{j\ge k+1}F_i^{*m}(j)\).
+If \(k^s\overline A_i(k)\to L_i'\), then the limit of \(k^s\) times this
+last convolution tail, before division by \(m\), is \(mG_i^{m-1}L_i'\).
+Indeed the union of the \(m\) events that one input is at least \(k+1\)
+gives the lower bound, with pairwise intersections \(O_i(k^{-2s})\).
+For the upper bound, fix \(0<\epsilon<1/2\). If the sum is at least
+\(k+1\) and the largest input is less than \((1-\epsilon)(k+1)\), two
+inputs are at least \(\epsilon(k+1)/m\). Their joint mass is again
+\(O_{i,\epsilon}(k^{-2s})\). The remaining events cost at most
+\(mG_i^{m-1}\overline A_i(\lceil(1-\epsilon)(k+1)\rceil)\).
+Let \(\epsilon\downarrow0\). This argument also gives a zero limit when
+\(L_i'=0\). By induction \(L_i'=\Pi_iL\).
+
+The right-hand tail representation in \eqref{fourthtransform} now gives
+\[
+ j^{2+\theta}K_i(j)\longrightarrow
+ t_i:=\frac{a_i^2\Pi_i L}{(2+\theta)B_i}.
+\]
+In fact the point mass and the first tail sum are \(O_i(j^{-s})\), up
+to an exponentially small geometric term. The last sum for \(p_i\) is
+\(B_i^{-1}\sum_{v\ge j}\overline A_i(v)\). By comparison with
+\(\sum_{v\ge j}v^{-s}\), its product with \(j^{s-1}\) tends to
+\(\Pi_i L/[(s-1)B_i]\).
+
+\smallskip\noindent\emph{A summable estimate for the nonlinear remainder.}
+At one generation put
+\[
+ N_a(f)=a^{-1}\sup_{j\ge1}(1+aj)^{2+\theta}|f(j)|,\qquad
+ Y_i=N_{a_i}(K_i).
+\]
+The fixed-generation limit gives \(Y_i<\infty\). We first need only
+\(\delta_i=\|K_i\|_1+\|h_i\|_1+|u_i|\to0\), where \(u_i=h_i(1)/a_i\).
+On \(ak\le R\), the local limit in Theorem~\ref{survival} gives
+\(\sup|h_i(k)|/a\to0\). The bounded scaled third moment
+\(\sum (ak)^3p_i(k)=O(1)\) follows from
+\(\sum k^3A_i(k)=O((i+1)^2)\). The geometric law has the same uniform
+bound. Truncation therefore gives \(\sum(1+ak)^2|h_i(k)|\to0\).
+Summing the absolute values in the right side of \eqref{fourthtransform}
+bounds \(\|K_i\|_1\) by a constant times this last sum.
+
+For positive-index sequences, splitting the convolution at \(j/2\) gives
+\[
+ N_a(f*g)\le 2^{2+\theta}
+ \big(N_a(f)\|g\|_1+N_a(g)\|f\|_1\big).
+\]
+Also \(\|f\|_1\le C N_a(f)\). Each fixed positive power of \(v\) has
+unit mass and bounded \(N_a\) by its negative binomial formula.
+Consequently \(N_a(h)\le CY_i\) by \(h=(1-v)^2K\), treating the atom at
+zero as the identity. In \eqref{fourthshift}, the coefficient bounds for
+\(U,T,C\) established there are polynomial identities independent of the
+fourth moment. They yield, with \(a=a_i,\ a'=a_{i+1}\),
+\begin{align*}
+ N_{a'}(L_i+R_i)&\le C\{a^2+(a\delta_i+a^2)Y_i\},\\
+ N_{a'}(R_i)&\le C\{a^2u_i^2+a^3+(a\delta_i+a^2)Y_i\}.
+\end{align*}
+Indeed the linear kernel \(T(v)-1\) has coefficients \(O(a|u_i|+a^2)\)
+in fixed powers of \(v\). Each nonlinear product contains \(K\) and at
+least one \(h\), has coefficient \(O(a)\), and its remaining factors
+are fixed powers of \(v,h\). Applying the convolution inequality to
+one factor at a time puts \(N_a\) on one factor and mass norms on all
+others. This costs at most \(CY_i\delta_i\), since
+\(\|K_i\|_1+\|h_i\|_1\le CY_i\) and \(\delta_i\le1\) eventually.
+The pure source \(U-U^0\) has polynomial coefficients
+\(O(a^2u_i^2+a^3)\) and zero constant term. Left shifts reduce the
+weights at fixed scale. Changing to \(a'\le a\) costs at most
+\(a/a'=1+O(a)\).
+
+Fix \(\theta/2<\alpha<\theta\). Lemma~\ref{mean} gives
+\(\mu_{i+1}-\mu_i\to1/2\), so eventually
+\((1+a'k)/(1+a(k+1))\le a'/a\).
+For \(Y_i/a_i^\alpha\) the multiplier from the pure shift is therefore
+at most
+\[
+ c_i(a'/a)^{1+\theta-\alpha}
+ =\frac{w}{J_*-a}(a'/a)^{\theta-\alpha}\le1-\lambda a
+\]
+for some \(\lambda>0\), using
+\(w/(J_*-a)=1+O(a^2)\) and \(a'/a=1-a/2+o(a)\).
+The term \(C(a\delta_i+a^2)Y_i\) uses at most half this contraction
+at large \(i\). The normalized forcing is \(O(a^{2-\alpha})=O(a)\).
+Induction from a fixed sufficiently late generation yields
+\(Y_i=O(a_i^\alpha)\). Thus \(\delta_i=O(a_i^\alpha)\) and
+\[
+ |R_i(j)|\le C a_i^{2+2\alpha}(1+a_i j)^{-2-\theta}.
+\]
+
+\smallskip\noindent\emph{Transport to the first sites.}
+Let \(P_{i,n}=\prod_{v=i}^{n-1}c_v\) as in \eqref{fourthshift}.
+Since \(c_i=r_i^bB_i/B_{i+1}\), we have \(P_{i,n}\asymp n/i\) for
+\(n\ge i\) large and, for each fixed \(i\),
+\[
+ \frac{P_{i,n}}n\longrightarrow
+ v_i^*=\frac b2B_i\prod_{v\ge i}r_v^b,\qquad
+ v_i^*=c_i v_{i+1}^* .
+\]
+Here \(\sum_v q_v<\infty\), so the infinite product tends to one as
+\(i\to\infty\). Fix a late starting time \(l\) and let
+\(G_{n,k}^*=\sum_{i=l}^{n-1}P_{i+1,n}L_i(n+k-i-1)\).
+At \(j=n+k-i-1\), for \(l\le i<n,\ k\ge1\),
+\[
+ n^{1+\theta}P_{i+1,n}|R_i(j)|
+ \le C i^{\theta-1-2\alpha}
+       \left(\frac{n}{n+k}\right)^{2+\theta}.
+\]
+The bound is summable in \(i\). For fixed \(i\),
+\eqref{fourthshift} and the exponential tail of \(L_i\) give
+\(j^{2+\theta}R_i(j)\to t_{i+1}-c_i t_i\).
+Iterate from \(l\), keeping the shifted initial term. Dominated
+convergence and telescoping give, at each fixed \(k\),
+\begin{align*}
+ \lim_n n^{1+\theta}(K_n(k)-G_{n,k}^*)
+ &=v_l^*t_l+\sum_{i\ge l}v_{i+1}^*(t_{i+1}-c_it_i)\\
+ &=\lim_{i\to\infty}v_i^*t_i
+ =\frac{2bP_* L}{2+\theta}=H_\theta .
+\end{align*}
+The same majorant and the finite \(Y_l\) bound the normalized difference
+uniformly in \(k\). The pure geometric sum only uses \(a_i\sim2/i\),
+\(P_{i+1,n}=(\mu_n/\mu_{i+1})(1+O(1/i))\), and \(D_i\to1\).
+Hence its Riemann-sum estimate in the proof of Theorem~\ref{fourthlog}
+applies: \(\sup_k|G_{n,k}^*|=O(n^{-2})\) and, for fixed \(k\),
+\(n^2G_{n,k}^*\to-10d_m\).
+
+Set \(J_\theta=H_\theta\) for \(\theta<1\) and \(J_1=H_1-10d_m\).
+It follows that \(n^{1+\theta}K_n(k)\to J_\theta\) at every fixed \(k\).
+Recovering \(h=(1-v)^2K\) gives the same limit for \(h_n(k)\): at a
+fixed site each extra convolution uses only \(O_k(1)\) coefficients
+of size \(O(a_n)\). Also \(\sup_k n^{1+\theta}|h_n(k)|=O(1)\) since
+the convolution operator has mass norm at most four.
+
+\smallskip\noindent\emph{The survival probability.}
+We have \(u_n=(J_\theta/2)n^{-\theta}+o(n^{-\theta})\).
+Write \(\sigma_n=\sum_{k\ge1}m^{-k}p_n(k)\) and
+\(\sigma_{0,n}=a_n/(b+a_n)\). Dominated convergence gives
+\[
+ \sigma_n-\sigma_{0,n}
+ =(J_\theta/b)n^{-1-\theta}+o(n^{-1-\theta}).
+\]
+For \(\theta<1\), summing Lemma~\ref{mean} gives
+\(\mu_n=n/2+[H_\theta/(2(1-\theta))]n^{1-\theta}+o(n^{1-\theta})\).
+Use \(q_n=B_n\sigma_n\) and \(B_n=(b/a_n-1+\sigma_n)^{-1}
+=a_n/b+O(a_n^2)\). The reciprocal-mean correction to \(a_n^2/b^2\)
+has coefficient \(-8H_\theta/[(1-\theta)b^2]\) at order \(n^{-2-\theta}\);
+the correction from \(\sigma_n-\sigma_{0,n}\) adds \(2H_\theta/b^2\).
+This gives the first formula. For \(\theta=1\), the \(d_m a_n\) term in
+the mean increment contributes \(2d_m/n+o(1/n)\). Thus
+\(\mu_n=n/2+(H_1/2-3d_m)\log n+o(\log n)\).
+Now \(q_n=a_n^2/b^2+O(n^{-3})\), which yields the claimed logarithmic
+coefficient. For a finite tilted \(3+\eta\) moment,
+\(k^{3+\eta}\overline A_0(k)\le\sum_{j\ge k}j^{3+\eta}A_0(j)\to0\).
+\end{proof}
+
+For explicit critical examples take \(0<\theta\le1\) and \(p_k\)
+proportional to \(k^{-4-\theta}\) on \(k\ge2\). Put
+\(\mu=\sum kp_k\), \(\sigma=\sum m^{-k}p_k\),
+\(B=(b\mu-1+\sigma)^{-1}\). Give \(X_0\) masses \(Bp_km^{-k}\)
+at \(k\ge2\) and \(B(b\mu-1)\) at zero. They sum to one and satisfy
+\(b\E[X_0m^{X_0}]=bB\mu=\E[m^{X_0}]\). The tail coefficient is
+\(L=B/[(3+\theta)\sum_{k\ge2}k^{-4-\theta}]>0\).
+For every \(0<\eta<\theta<1\) the tilted \(3+\eta\) moment is finite
+and the second term has order \(n^{-2-\theta}\). For \(\theta=1\)
+all tilted moments below order four are finite and the logarithmic
+coefficient differs from that in Theorem~\ref{fourthlog}. Taking instead \(p_k\) proportional to \(k^{-5}/\log(k+1)\) gives a divergent tilted fourth moment and \(L=0\) at \(\theta=1\), so the usual coefficient is retained.
+
+\begin{theorem}[A double logarithm at the fourth-moment boundary]\label{doublelogtail}
+Under the criticality and nondegeneracy assumptions of Section~1, suppose
+\[
+ k^4\log k\,\overline A_0(k)\longrightarrow L\in[0,\infty).
+\]
+Use \(b,d_m,P_*\) from Theorem~\ref{tailcorrection} and set \(H=2bP_*L/3\).
+Then, as \(n\to\infty\),
+\begin{align*}
+ \mu_n&=n/2-3d_m\log n+(H/2)\log\log n+o(\log\log n),\\
+ q_n&=\frac{4}{b^2n^2}
+ +\frac{48d_m\log n-8H\log\log n+o(\log\log n)}{b^2n^3}.
+\end{align*}
+In particular, for \(L>0\) the centered mean \(\mu_n-n/2+3d_m\log n\)
+tends to \(+\infty\). The coefficient of \((\log\log n)/n^3\) in the
+survival probability is \(-16P_*L/(3b)\).
+\end{theorem}
+\begin{proof}
+The assumption implies \(k^4\overline A_0(k)\to0\). The endpoint
+case of Theorem~\ref{tailcorrection} and its proof give
+\(\mu_n=n/2+O(\log n)\), \(\sup_k|h_n(k)|=O(n^{-2})\), and
+\(q_n=a_n^2/b^2+O(n^{-3})\).
+We refine the first-site expansion by retaining a logarithmic weight.
+
+At each fixed generation,
+\[
+ \lim_{k\to\infty} k^4\log k\,\overline A_i(k)=\Pi_i L,\qquad
+ \lim_{j\to\infty} j^3\log j\,K_i(j)=t_i,\qquad
+ t_i=\frac{a_i^2\Pi_i L}{3B_i}.
+\]
+For the first limit apply the convolution-tail argument of
+Theorem~\ref{tailcorrection}: a shift to \(\lceil(1-\epsilon)(k+1)\rceil\)
+multiplies the limiting tail coefficient by \((1-\epsilon)^{-4}\), since
+the logarithms have ratio tending to one. The contribution involving
+two inputs of size at least \(\epsilon(k+1)/m\) is
+\(O_{i,\epsilon}(k^{-8}(\log k)^{-2})\).
+Induction then gives the first limit, including when \(L=0\).
+For the second, the last sum in the tail representation
+\eqref{fourthtransform} uses
+\(\sum_{u\ge j}\overline A_i(u)/B_i\), up to a geometric tail.
+The comparison sum \(\sum_{u\ge j}u^{-4}/\log u\) is asymptotic to
+\(j^{-3}/(3\log j)\) by the integral test and differentiation of the
+latter function. The point mass and the single tail sum in that
+representation are \(O_i(j^{-4}/\log j)\).
+
+For \(x\ge0\), write \(\ell(x)=1+\log(1+x)\) and
+\(W(x)=(1+x)^3\ell(x)\). Set
+\[
+ M_a(f)=a^{-1}\sup_{j\ge1}W(aj)|f(j)|,\qquad Y_i=M_{a_i}(K_i).
+\]
+Each fixed \(Y_i\) is finite by the spatial limit just proved. We give
+the estimates needed to sum the remainders of \eqref{fourthshift} at
+the finer scale. Since \(W(x)/W(x/2)\le8(1+\log 2)\), splitting a
+convolution at its midpoint gives
+\[
+ M_a(f*g)\le C\big(M_a(f)\|g\|_1+\|f\|_1 M_a(g)\big).
+\]
+Also \(\|f\|_1\le C M_a(f)\), and each fixed positive power of \(v\)
+has bounded \(M_a\) by its exponential coefficient bound. Put
+\(\delta_i=\|K_i\|_1+\|h_i\|_1+|u_i|\). The low-norm entry estimate
+in Theorem~\ref{tailcorrection} gives \(\delta_i\to0\), and
+\(h=(1-v)^2K\) gives \(\delta_i\le C Y_i\).
+The coefficient bounds for the three terms of \(R_i\) in
+\eqref{fourthshift} therefore give
+\[
+ M_{a'}(L_i)\le Ca^2,\qquad
+ M_{a'}(R_i)\le C\{a^2u_i^2+a^3+(a\delta_i+a^2)Y_i\}.
+\]
+Indeed \(U-U^0\) has coefficients \(O(a^2u_i^2+a^3)\), and the
+linear kernel has coefficients \(O(a|u_i|+a^2)\) in powers of \(v\).
+Each nonlinear monomial contains \(K\) and at least one \(h\) with a
+coefficient \(O(a)\). In the convolution inequality the high norm
+falls on a single factor and at least one small mass norm remains.
+An extra geometric factor carrying the high norm leaves both \(K,h\)
+in mass norm, with one bounded by \(CY_i\). Unit atoms act by the
+identity. Changing scales for these source bounds costs at most
+\(a/a'=1+O(a)\) because \(a'\le a\) eventually.
+
+Fix \(1/2<\alpha<1\). For the transport term,
+\(M_{a'}(SK_i)\le(a'/a)^2Y_i\): the cubic power gives the same gain
+as in Theorem~\ref{tailcorrection}, and
+\(\ell(a'k)\le\ell(a(k+1))\).
+After division by \((a')^\alpha\) the transport multiplier is at most
+\(c_i(a'/a)^{2-\alpha}\le1-\lambda a\) for a fixed \(\lambda>0\),
+as in that theorem. The \(o(a)Y_i\) coefficient in the source bound
+uses at most half this contraction, and the normalized forcing is
+\(O(a^{2-\alpha})=O(a)\). Scalar induction gives \(Y_i=O(a_i^\alpha)\).
+Putting this estimate back into the remainder bound gives
+\[
+ |R_i(j)|\le
+ \frac{C a_i^{2+2\alpha}}{(1+a_i j)^3\ell(a_i j)} .
+\]
+
+Iterate \eqref{fourthshift} from a fixed sufficiently late generation
+\(l\) to \((n,1)\), and write \(G^*_{n,1}\) for its geometric source
+sum as in Theorem~\ref{tailcorrection}. At \(j=n-i\), we have
+\(1+a_i j\asymp n/i\) and
+\(\log n/\ell(a_i j)\le C(1+\log i)\).
+With \(P_{i+1,n}\le Cn/i\), it follows that
+\[
+ n^2\log n\,P_{i+1,n}|R_i(n-i)|
+ \le C i^{-2\alpha}(1+\log i).
+\]
+This majorant is summable. At fixed \(i\),
+\(j^3\log j\,R_i(j)\to t_{i+1}-c_i t_i\) by \eqref{fourthshift}
+and the exponential decay of \(L_i\).
+Write \(v_i^*=\lim_n P_{i,n}/n=(b/2)B_i\prod_{v\ge i}r_v^b\).
+The shifted initial term and dominated convergence now give
+\[
+ \lim_n n^2\log n\,(K_n(1)-G^*_{n,1})
+ =v_l^*t_l+\sum_{i\ge l}v_{i+1}^*(t_{i+1}-c_i t_i)
+ =\lim_i v_i^*t_i=H .
+\]
+Here \(v_i^*=c_iv_{i+1}^*\), \(a_i^2\Pi_i\to4P_*\), and the infinite
+product starting at \(i\) tends to one.
+
+The geometric source satisfies
+\(G^*_{n,1}=-10d_m/n^2+O(\log n/n^3)\).
+Indeed the quantitative estimate in the proof of Theorem~\ref{fourthlog}
+for this source uses only \(a_i=2/i+O(\log i/i^2)\),
+\(P_{i+1,n}/D_i=(n/i)[1+O(\log i/i+\log n/n)]\), and the
+exponential expansion of \(L_i\). The first two follow here from
+\(\mu_i=i/2+O(\log i)\), the exact product formula for \(P_{i+1,n}\),
+and \(D_i=1+O(1/i)\); the expansion of \(L_i\) is a polynomial
+calculation. Thus the geometric error is \(o(1/(n^2\log n))\).
+Since \(u_n=\mu_nK_n(1)\), we obtain
+\[
+ u_n=-5d_m/n+H/(2n\log n)+o(1/(n\log n)).
+\]
+In Lemma~\ref{mean} the term \(d_m a_n\) adds
+\(2d_m/n+O(\log n/n^2)\), and the remaining terms following \(u_n\)
+and \(d_m a_n\) are \(O(n^{-2})\).
+Summing the increments gives the claimed mean expansion since
+\(\sum_{j=2}^n1/(j\log j)=\log\log n+O(1)\) and the sum of the
+little-\(o\) errors is \(o(\log\log n)\).
+Finally insert this mean in \(q_n=1/(b^2\mu_n^2)+O(n^{-3})\).
+The quadratic error from taking the reciprocal is
+\(O((\log n)^2/n^4)=o(n^{-3})\), proving the survival expansion.
+\end{proof}
+
+\newpage
+\begin{theorem}[Summability after the double logarithm]\label{summabledoublelog}
+Under the assumptions of Theorem~\ref{doublelogtail}, suppose more precisely that
+for some \(\delta>0\),
+\[
+ \overline A_0(k)=\frac{L}{k^4\log k}
+       +O\!\left(\frac{1}{k^4(\log k)^{1+\delta}}\right).
+\]
+Use \(H=2bP_*L/3\) and put \(\nu=\min(\delta,1)\). Then
+\[
+ \mu_{n+1}-\mu_n-\frac12+\frac{3d_m}{n}-\frac{H}{2n\log n}
+   =O\!\left(\frac{1}{n(\log n)^{1+\nu}}\right).
+\]
+In particular these errors are absolutely summable. There is a finite
+constant \(C_\mu\), depending on the initial law, such that
+\begin{align*}
+ \mu_n&=n/2-3d_m\log n+(H/2)\log\log n+C_\mu+O((\log n)^{-\nu}),\\
+ q_n&=\frac{4}{b^2n^2}
+   +\frac{48d_m\log n-8H\log\log n-16C_\mu-20d_m}{b^2n^3}
+   +O\!\left(n^{-3}(\log n)^{-\nu}\right).
+\end{align*}
+\end{theorem}
+\begin{proof}
+We estimate the initial tail at a generation which increases with the
+observation time. Set \(l=\lfloor n^{1/20}\rfloor\) and \(j=n+1-l\).
+In this proof all constants in estimates for \(l\) and \(v\ge j\) are
+independent of \(n,v\).
+
+\smallskip\noindent\emph{Transfer of the tail bound up to generation \(l\).}
+Fix an integer \(v\ge j\) and set \(h=\lfloor v^{4/5}\rfloor\).
+Let \(T_i=\overline A_i\) and \(F_i=r_i\delta_0+A_i\), a measure of
+mass \(G_i\). For \(i<l\) and \(t\) within \(ml(h+1)\) of \(v\),
+we have \(t>mh\) for large \(n\). From
+\(T_{i+1}(t)=F_i^{*m}([t+1,\infty))/m\), we obtain
+\begin{align*}
+ T_{i+1}(t)&\ge G_i^bT_i(t+1)-C T_i(h)^2,\\
+ T_{i+1}(t)&\le G_i^bT_i(t+1-(m-1)h)+C T_i(h)^2 .
+\end{align*}
+For the lower bound take the union of the \(m\) events that one input is
+at least \(t+1\), subtracting their pairwise intersections. For the
+upper bound, if at most one input exceeds \(h\), the largest input must
+be at least \(t+1-(m-1)h\). Two specified inputs exceeding \(h\) cost
+at most \(G_i^{m-2}T_i(h)^2\), and \(\sup_iG_i<\infty\).
+The tilted third moment bound from Theorem~\ref{amplitude} gives
+\(T_i(h)\le C(i+1)^2 h^{-3}\). Divide by \(\Pi_{i+1}=G_i^b\Pi_i\)
+and iterate, using \(\Pi_i\ge1\). Hence \(T_l(v)/\Pi_l\) lies between
+\[
+ T_0(v+l)-C l^5h^{-6}
+ \quad\hbox{and}\quad
+ T_0(v+l-l(m-1)h)+C l^5h^{-6}.
+\]
+At both arguments the change relative to \(v\) is \(O(lh/v)=O(v^{-3/20})\),
+and \(l^5h^{-6}=O(v^{-91/20})\). The model function
+\(v^{-4}/\log v\) has logarithmic derivative \(O(1/v)\) there.
+Thus the assumed tail bound holds uniformly in the form
+\[
+ \frac{T_l(v)}{\Pi_l}=\frac{L}{v^4\log v}
+        +O\!\left(\frac{1}{v^4(\log v)^{1+\delta}}\right)
+ \qquad(v\ge j).
+\]
+
+The integral test and integration by parts give
+\(\sum_{v\ge j}v^{-4}/\log v
+ =j^{-3}/(3\log j)+O(j^{-3}/(\log j)^2)\).
+In \eqref{fourthtransform} the three geometric terms cancel exactly,
+leaving \(K_l(j)=[A_l(j)-2a_lT_l(j)+a_l^2\sum_{v\ge j}T_l(v)]/B_l\).
+The point mass and single tail sum are bounded in absolute value by
+\(C T_l(j)/B_l\) after division by \(B_l\). Compared to
+\(a_l^2\Pi_l/(B_lj^3\log j)\) this is \(O(l^2/j)\), since \(a_l\sim2/l\).
+Consequently
+\[
+ K_l(j)=\frac{a_l^2\Pi_l}{B_l j^3}
+          \left(\frac{L}{3\log j}+O((\log j)^{-1-\nu})\right).
+\]
+
+\smallskip\noindent\emph{Transport from \(l\) to the first site.}
+Theorem~\ref{doublelogtail} gives \(\mu_i=i/2+O(\log i)\), and
+\(q_i=O(i^{-2})\). Since
+\(G_i=(1-q_i)/(1-a_i/b)\), we have
+\(\log G_i^b=2/i+O(\log i/i^2)\). Subtract \(2\log(1+1/i)\)
+and sum from \(l\) to infinity, using \(\Pi_i/i^2\to P_*\), to obtain
+\(\Pi_l/l^2=P_*(1+O(\log l/l))\).
+Also \(B_n=2/(bn)(1+O(\log n/n))\), and
+\(\prod_{l\le v<n}r_v^b=1+O(1/l)\). Substitution in
+\(P_{l,n}=(B_l/B_n)\prod_{l\le v<n}r_v^b\), with \(j=n+1-l\),
+therefore gives
+\[
+ P_{l,n}K_l(j)=\frac{H}{n^2\log n}
+        +O\!\left(\frac{1}{n^2(\log n)^{1+\nu}}\right).
+\]
+The proof of Theorem~\ref{doublelogtail} yields, for a fixed
+\(1/2<\alpha<1\) and every sufficiently large \(i<n\),
+\[
+ n^2\log n\, P_{i+1,n}|R_i(n-i)|\le C i^{-2\alpha}(1+\log i).
+\]
+The constant is fixed by starting its norm estimate at a single fixed
+generation. Summing over \(i\ge l\) costs
+\(O(l^{1-2\alpha}(1+\log l))=O((\log n)^{-\nu})\).
+The geometric source summed from a fixed late time is
+\(-10d_m/n^2+O(\log n/n^3)\) by the same proof.
+The terms before \(l\) removed from that sum are bounded by
+\(Cn\sum_{i<l,\,i\ge i_0}i^{-4}e^{-c n/i}\), which is smaller
+than any negative power of \(n\). Iterating \eqref{fourthshift} from
+\(l\) thus proves
+\[
+ K_n(1)=-10d_m/n^2+\frac{H}{n^2\log n}
+      +O\!\left(\frac{1}{n^2(\log n)^{1+\nu}}\right).
+\]
+
+\smallskip\noindent\emph{The phase and the survival constant.}
+Insert \(u_n=\mu_nK_n(1)\) and \(a_n=2/n+O(\log n/n^2)\)
+in Lemma~\ref{mean}. The terms beyond \(1/2+u_n+d_m a_n\) are
+\(O(n^{-2})\), which gives the asserted single-step bound.
+Replacing \(1/n\) and \(1/(n\log n)\) by the forward differences of
+\(\log n\) and \(\log\log n\) costs \(O(n^{-2})\). The tail sum of
+\(1/[i(\log i)^{1+\nu}]\) is \(O((\log n)^{-\nu})\), proving the
+stated convergence to \(C_\mu\). More explicitly, for
+\(F(x)=x/2-3d_m\log x+(H/2)\log\log x\) and any \(N\ge3\),
+\[
+ C_\mu=\mu_N-F(N)
+ +\sum_{i=N}^{\infty}\big[\mu_{i+1}-\mu_i-F(i+1)+F(i)\big].
+\]
+
+For the error in the survival probability, fix a sufficiently late
+starting generation \(s\) and denote its geometric source sum by \(G^*_{n,k}\).
+The majorant for \(R_i(n-i)\) in Theorem~\ref{doublelogtail} still applies
+at \(n+k-i-1\), since the spatial envelope is decreasing.
+The shifted initial term is controlled by
+\(|K_s(j)|\le C_s j^{-3}/\log j\) for large \(j\).
+Hence \(\sup_k|K_n(k)-G^*_{n,k}|\le C/(n^2\log n)\).
+In the expansion of \(L_i\) in the proof of Theorem~\ref{fourthlog},
+use \(1-(1-a_i)^{k-1}\le(k-1)a_i\) for the leading geometric term
+and bound the two error terms separately. This gives
+\[
+ |G^*_{n,k}-G^*_{n,1}|
+ \le C(k+1)n\sum_{s\le i<n}i^{-5}\exp(-c_0n/i)
+ \le C(k+1)n^{-3}.
+\]
+Summing with weights \(m^{-k}\) and using the estimate for \(G^*_{n,1}\)
+gives \(K_n(1/m)=-10d_m/(bn^2)+O(n^{-2}/\log n)\), where here
+\(K_n(z)=\sum_{k\ge1}K_n(k)z^k\) denotes the generating function.
+The generating function of \(h_n\) is \((1-v_n)^2K_n\), and
+\(v_n(1/m)=a_n/(b+a_n)=O(n^{-1})\). With \(E_m=-5d_m/2\) this yields
+\(\sigma_n=\sum_{k\ge1}m^{-k}p_n(k)
+ =a_n/(b+a_n)+(E_m/b)a_n^2+O(a_n^2/\log n)\).
+Expanding \(B_n=(b/a_n-1+\sigma_n)^{-1}
+ =a_n/b+a_n^2/b^2+O(a_n^3)\) gives
+\(q_n=B_n\sigma_n=a_n^2/b^2+E_m a_n^3/b^2+O(a_n^3/\log n)\).
+The mean expansion contributes \(-16C_\mu/b^2\) to the coefficient
+at order \(n^{-3}\); the last cubic term contributes
+\(8E_m/b^2=-20d_m/b^2\). This proves the survival expansion.
+\end{proof}
+
+\newpage
+\begin{theorem}[A summability criterion for the survival constant]\label{diniphase}
+Under the criticality and nondegeneracy assumptions of Section~1, let
+\(T_0(k)=\sum_{v\ge k}m^v\Prob(X_0=v)\). Suppose that for some \(L\ge0\)
+\[
+ e(k)=k^4T_0(k)-L/\log k,\qquad
+ D(N)=\sum_{k\ge N}|e(k)|/k,\qquad D(3)<\infty .
+\]
+Put \(H=2bP_*L/3\) and \(F(x)=x/2-3d_m\log x+(H/2)\log\log x\).
+Then the increments of \(\mu_n-F(n)\) are absolutely summable from
+\(n=3\) onward. For a finite constant \(C_\mu\),
+\begin{align*}
+ \mu_n&=F(n)+C_\mu+O\big((\log n)^{-1}+D(n)\big),\\
+ q_n&=\frac4{b^2n^2}
+ +\frac{48d_m\log n-8H\log\log n-16C_\mu-20d_m}{b^2n^3}
+ +O\!\left(\frac{(\log n)^{-1}+D(n)}{n^3}\right).
+\end{align*}
+More generally, assuming only \(k^4T_0(k)\to0\), the finite limit of
+\(\mu_n-F(n)\) exists if and only if \(\sum_{k\ge3}e(k)/k\) converges.
+Its increments are absolutely summable if and only if
+\[
+ \sum_{n\ge3} n^2\left|\sum_{k\ge n}\frac{e(k)}{k^4}\right|<\infty .
+\]
+\end{theorem}
+\begin{proof}
+First, \(D(3)<\infty\) implies \(k^4T_0(k)\to0\).
+Indeed monotonicity of \(T_0\) gives, for all sufficiently large \(k\),
+\[
+ c_0 k^4T_0(k)
+ \le \sum_{\lceil k/2\rceil\le v\le k}v^3T_0(v)
+ \le D(\lceil k/2\rceil)+O_L(1/\log k),\qquad c_0>0 .
+\]
+We shall derive a one-step estimate using only \(k^4T_0(k)\to0\).
+The endpoint of Theorem~\ref{tailcorrection} with zero limiting
+coefficient gives \(\mu_i=i/2+O(\log i)\), \(u_i=O(1/i)\).
+It also gives \(q_i=O(i^{-2})\). The tilted third moment is finite
+initially by summation by parts, and its bound at time \(i\) is
+\(O((i+1)^2)\) by Theorem~\ref{amplitude}.
+
+\smallskip\noindent\emph{Transfer of the integrated initial tail.}
+Write \(U_0(x)=\sum_{v\ge x} T_0(v)\) for integers \(x\ge1\), and take
+\(l=\lfloor n^{1/20}\rfloor\). In the proof of
+Theorem~\ref{summabledoublelog}, the two bounds for \(T_l(v)/\Pi_l\)
+before the initial tail is substituted use only the third moment bound.
+Thus for every integer \(v\ge n-l\), they imply
+\[
+ \left|T_l(v)/\Pi_l-T_0(v)\right|
+ \le T_0(v-M_v)-T_0(v+M_v)+C v^{-91/20},\qquad
+ M_v=\lceil C_m v^{17/20}\rceil .
+\]
+Here \(M_v\) bounds both threshold shifts since \(lh\le C v^{17/20}\)
+for \(h=\lfloor v^{4/5}\rfloor\), and \(C_m\) is fixed.
+In particular \(T_l(v)/\Pi_l=O(v^{-4})\).
+For any integer \(j\ge n-l\), expand the difference of tails in the
+last display as a sum of atoms \(A_0(t)\) and sum over \(v\ge j\).
+An included \(t\) satisfies \(v/2\le t\le2v\) for large \(n\).
+There are at most \(C t^{17/20}\) possible \(v\), since
+\(|t-v|\le C t^{17/20}\). Hence the sum of differences is at most
+\[
+ C\sum_{t\ge j/2}t^{17/20}A_0(t)=O(j^{-4+17/20}).
+\]
+The last bound follows by summing on dyadic intervals and using
+\(T_0(x)=O(x^{-4})\). The other error sums to \(O(j^{1-91/20})\).
+We have obtained, uniformly for \(j\ge n-l\),
+\[
+ \frac1{\Pi_l}\sum_{v\ge j}T_l(v)=U_0(j)+O(j^{-3-3/20}).
+\]
+This comparison integrates the true monotone tails before subtracting
+the prescribed profile \(L/(k^4\log k)\).
+
+For \(j=n+1-l\), the exact formula
+\(B_lK_l(j)=A_l(j)-2a_lT_l(j)+a_l^2\sum_{v\ge j}T_l(v)\)
+therefore gives
+\[
+ \frac{B_l}{a_l^2\Pi_l}K_l(j)
+ = U_0(n)+O(n^{-3-3/20}).
+\]
+Indeed replacing \(U_0(j)\) by \(U_0(n)\) costs \(O(ln^{-4})\);
+the point and single tail terms cost \(O(l^2n^{-4})\), as
+\(A_l(j)\le T_l(j)\) and \(a_l\asymp l^{-1}\).
+Also \(U_0(n)=O(n^{-3})\).
+The product estimate in Theorem~\ref{summabledoublelog} gives
+\[
+ P_{l,n}\frac{a_l^2\Pi_l}{B_l}
+ =2bP_*n[1+O(\log l/l+\log n/n)] .
+\]
+It uses only \(\mu_i=i/2+O(\log i)\), \(q_i=O(i^{-2})\), and the
+limit of \(\Pi_i/i^2\), all available here.
+
+\smallskip\noindent\emph{The first site and the phase.}
+Use the cubic spatial weight of Theorem~\ref{tailcorrection} with
+\(\theta=1,\ \alpha=3/4\). Its summation bound for the nonlinear
+remainder gives \(n^2P_{i+1,n}|R_i(n-i)|\le Ci^{-3/2}\).
+Consequently the total from \(l\le i<n\) is \(O(n^{-2}l^{-1/2})\).
+The geometric source sum starting from a fixed late time is
+\(-10d_m/n^2+O(\log n/n^3)\), by the geometric calculation in
+Theorem~\ref{fourthlog}, which requires \(\mu_i=i/2+O(\log i)\).
+Omitting the geometrically small terms from that fixed time to \(l-1\)
+costs \(O(n\exp(-c_1n/l))\) for some \(c_1>0\).
+Thus the shift recurrence gives, with \(\epsilon=1/40\),
+\[
+ K_n(1)=-\frac{10d_m}{n^2}+2bP_* n\,U_0(n)+O(n^{-2-\epsilon}).
+\]
+Using \(u_n=\mu_nK_n(1)\), \(a_n=2/n+O(\log n/n^2)\) and
+Lemma~\ref{mean} now yields
+\begin{equation}
+ \mu_{n+1}-\mu_n=\frac12-\frac{3d_m}{n}
+              +bP_* n^2 U_0(n)+O(n^{-1-\epsilon}).
+ \label{dinistep}
+\end{equation}
+For the model tail, the integral test and integration by parts give
+\(n^2\sum_{k\ge n}k^{-4}/\log k=1/(3n\log n)+O(1/(n\log^2 n))\).
+With \(V(n)=\sum_{k\ge n}e(k)/k^4\), subtracting \(F(n+1)-F(n)\)
+in \eqref{dinistep} consequently leaves \(bP_*n^2V(n)\) plus an
+absolutely summable error whose tail from \(N\) is \(O(1/\log N)\).
+Since \(bP_*>0\), this proves the criterion for absolute summability.
+Under the hypothesis \(D(3)<\infty\), reversing positive sums gives
+\[
+ \sum_{n\ge N}n^2|V(n)|
+ \le\sum_{k\ge N}\frac{|e(k)|}{k^4}\sum_{n=N}^{k}n^2
+ \le C D(N).
+\]
+This proves the stated phase estimate. For the signed criterion under
+the weaker assumption, \(e(k)\to0\). The sum of \(n^2V(n)\) over
+\(3\le n\le N\) equals
+\[
+ \sum_{k=3}^N\frac{e(k)}{k^4}\sum_{n=3}^{k}n^2
+       +\left(\sum_{n=3}^{N}n^2\right)\sum_{k>N}\frac{e(k)}{k^4}.
+\]
+The second term is \(O(\sup_{k>N}|e(k)|)=o(1)\). The first differs
+from \(\frac13\sum_{k=3}^{N}e(k)/k\) by a convergent sequence, since
+\(\sum_{n=3}^k n^2=k^3/3+O(k^2)\) and \(e\) is bounded.
+This proves both directions for existence of the finite phase. The fixed-site limit in Theorem~\ref{tailcorrection} gives \(q_n=a_n^2/b^2+E_m a_n^3/b^2+o(a_n^3)\) with \(E_m=-5d_m/2\) under the endpoint assumption. Since \(\mu_n=n/2+O(\log n)\), the coefficient at order \(n^{-3}\) after subtraction of the two logarithmic terms has a finite limit exactly when the phase does.
+
+\smallskip\noindent\emph{The survival constant under the absolute tail condition.}
+Put \(J(n)=1/\log n+D(n)\); then \(n^3U_0(n)\le C J(n)\).
+At site \(k\ge1\) and time \(n\), the starting index is \(n+k-l\).
+The integrated-tail comparison, \(T_l(v)/\Pi_l=O(v^{-4})\), and
+monotonicity give
+\[
+ |P_{l,n}K_l(n+k-l)|\le C n[U_0(n)+n^{-3-3/20}].
+\]
+The majorant for \(R_i\) decreases with its spatial index, so the sum
+of these remainders is still \(O(n^{-2-\epsilon})\) uniformly in \(k\).
+For the geometric sum starting at a fixed late time, the proof of
+Theorem~\ref{summabledoublelog} bounds its difference between \(k\)
+and \(1\) by \(C(k+1)n^{-3}\); the omitted early geometric terms are
+exponentially small uniformly in \(k\). We conclude
+\[
+ \left|K_n(k)+10d_m/n^2\right|
+ \le C n^{-2}J(n)+C(k+1)n^{-3}.
+\]
+Sum with weights \(m^{-k}\) and apply \(h_n=(1-v_n)^2K_n\) at \(1/m\).
+As \(v_n(1/m)=a_n/(b+a_n)=O(1/n)\), this gives
+\(\sigma_n=a_n/(b+a_n)+(E_m/b)a_n^2+O(a_n^2 J(n))\),
+where \(E_m=-5d_m/2\). Expanding \(B_n=(b/a_n-1+\sigma_n)^{-1}\)
+and \(q_n=B_n\sigma_n\) as in Theorem~\ref{summabledoublelog} gives
+\(q_n=a_n^2/b^2+E_m a_n^3/b^2+O(n^{-3}J(n))\).
+Substituting the phase estimate proves the result.
+\end{proof}
+
+The absolute tail condition is sufficient and can be strictly stronger
+than absolute summability of the phase increments. To see this, for
+large real \(x\) put \(t=\log x\) and
+\[
+ f(x)=x^{-4}\left[\frac1t+\frac{\sin(t\log t)}{t\log t}\right].
+\]
+The tail is eventually positive and decreasing.
+The derivative of the bracket with respect to \(t\) is at most
+\((1+o(1))/t\) in absolute value, whereas four times the bracket is
+\((4+o(1))/t\). For a large integer \(k_0\ge2\), set
+\(A(k)=f(k)-f(k+1)\) for \(k\ge k_0\) and zero at the other positive
+sites. Set \(\lambda^{-1}=\sum_{k\ge k_0}(bk-1+m^{-k})A(k)\).
+The law with masses \(\lambda m^{-k}A(k)\) and zero-site mass
+\(\lambda\sum_{k\ge k_0}(bk-1)A(k)\) is normalized and critical.
+Its tilted tail for \(k\ge k_0\) is \(\lambda f(k)\).
+
+Set \(L=\lambda\). To test
+\(\sum |e(k)|/k\), consider the integral
+\[
+ \int^{\infty} \frac{|\sin(t\log t)|}{t\log t}\,\dd t .
+\]
+The substitution \(z=t\log t\) gives a weight asymptotic to
+\(1/(z\log z)\), and integration over consecutive half-periods shows
+divergence. After restoring the factor \(\lambda\), the sum and integral differ by a bounded amount. On a
+unit interval the variation of \(|e(x)|/x\) is \(O(x^{-2})\) by the
+derivative bound before taking the absolute value.
+For the signed tail in the exact criterion, replacing its sum by the
+integral costs \(O(n^{-4})\), since the derivative of \(e(x)/x^4\) is
+\(O(x^{-5})\). With \(t=\log n\), the integral divided by \(\lambda\)
+is \(\int_t^\infty e^{-3s}\sin(s\log s)\,\dd s/(s\log s)\).
+Use \(\sin(s\log s)=-(\cos(s\log s))'/(1+\log s)\).
+The resulting prefactor \(e^{-3s}/[s\log s(1+\log s)]\) decreases to
+zero, so integration by parts bounds the integral by twice its
+initial prefactor. Consequently
+\[
+ n^2|V(n)|\le C n^{-2}+C\big[n\log n(\log\log n)^2\big]^{-1}.
+\]
+The right side is summable, as required.
+
+\section{The logarithmic correction for geometric offspring}
+In this section the number of summands is independent and geometric on the positive integers with mean \(m>1\). Take marginals \(Z_n\) in the invariant family of Li and Zhang \cite[eq.~(1.7)]{LZ}:
+\[
+ \Prob(Z_n=0)=p_n,\qquad \Prob(Z_n=k)=(1-p_n)r_n(1-r_n)^{k-1},\quad k\ge1 .
+\]
+Here the scalar \(p_n\) denotes the zero mass in this model. Take an interior critical trajectory, i.e.\ \(p_n,r_n\in(0,1)\) and \(r_n\to r_*=b/m\), \(b=m-1\).
+\begin{theorem}[Geometric offspring]\label{geom}
+Put \(\beta_*=-2(m+1)/(3b)\), \(z_n=m/b-1/r_n\) and \(w_n=(1-p_n)/r_n\). Let \(\alpha=b^2/(2m)\), \(R=b/(2m)\), \(\sigma=b^2(4-b)/(12m^2)\). Then
+\[
+ w_n=Rz_n^2+\sigma z_n^3+O(z_n^4),\qquad
+ z_n^{-1}=\alpha n-\alpha\beta_*\log n+C+o(1)
+\]
+for a trajectory-dependent real \(C\). Writing \(\ell_n=(\log n)/n\), this yields
+\begin{align*}
+ r_n-r_* &=\frac{2}{mn}\big[1+\beta_*\ell_n+O(n^{-1})\big],&
+ \E m^{Z_n}-1 &=\frac{1}{bn}\big[1+\beta_*\ell_n+O(n^{-1})\big],\\
+ 1-p_n &=\frac{2}{b^2n^2}\big[1+2\beta_*\ell_n+O(n^{-1})\big],&
+ \E Z_n &=\frac{2m}{b^3n^2}\big[1+2\beta_*\ell_n+O(n^{-1})\big].
+\end{align*}
+\end{theorem}
+\begin{proof}
+The parameter recursion of \cite{LZ} reads
+\[
+ r'=\frac r{1+b(1-p)},\qquad 1-p'=(1-r')(1-r'p/r).
+\]
+Consequently \(z'=z-bw\), \(w'=hw\), where \(h=(1-bz')/(1-bz'/m)\): indeed \(1-r'p/r=mr'w\). Since \(w>0\) and \(z_n\to0\), \(z_n>0\) and \(z_n=b\sum_{k\ge n}w_k\). In particular \(w_n\to0\). Also \(h\in(0,1)\) eventually, so \(w_n\) is eventually decreasing.
+
+Put \(d=b^2/m\) and \(I=w-Rz^2\), where \(2bR=d\). Using \(h-1=-dz'/(1-bz'/m)\) gives exactly
+\[
+ I'-I=\tfrac12bd\,w^2-\frac{bd}{m}\frac{w(z')^2}{1-bz'/m}.
+\]
+The right-hand side has modulus at most \(C_1(w^2+wz^2)\) eventually. Summing to infinity, using monotonicity and \(b\sum_{k\ge n}w_k=z_n\), gives
+\(
+ |w_n-Rz_n^2|\le C_2(w_n+z_n^2)z_n
+\).
+For large \(n\), \(C_2z_n<1/2\), whence \(w_n=O(z_n^2)\), and reinsertion gives \(w_n=Rz_n^2+O(z_n^3)\). It follows that
+\(
+ 1/z'-1/z=b(w/z^2)/(1-bw/z)=\alpha+O(z)
+\).
+Summing first gives \(1/z_n\sim\alpha n\), and a second summation gives \(1/z_n=\alpha n+O(\log n)\).
+
+For \(I_2=I-\sigma z^3\), subtracting the cubic increment adds \(\sigma b w[(z')^2+z'z+z^2]\) to \(I'-I\). Its degree-four coefficient in \(I_2'-I_2\), after using \(w=Rz^2+O(z^3)\) and \(z'=z+O(z^2)\), is \(bR[dR/2-d/m+3\sigma]=0\). Thus \(|I_2'-I_2|\le C_3z^5\). Since \(I_2\to0\) and \(\sum_{k\ge n}z_k^5=O(n^{-4})=O(z_n^4)\), telescoping proves the stated cubic expansion of \(w\).
+
+Returning to the reciprocal increment now gives
+\[
+ 1/z'-1/z=\alpha+(\alpha^2+b\sigma)z+O(z^2)
+ =\alpha+\frac{\alpha^2+b\sigma}{\alpha n}
+   +O\big((\log n)/n^2\big).
+\]
+The remainder is summable and \(-(\alpha^2+b\sigma)/\alpha^2=\beta_*\). The harmonic sum minus \(\log n\) converges, establishing the assertion with \(C\).
+Finally \(r=(m/b-z)^{-1}\), \(1-p=rw\), \(\E Z=w\). Summing the geometric marginal gives \(\E m^Z-1=w/z\), since \(1-m(1-r)=brz>0\). Substitution yields all four expansions.
+\end{proof}
+
+\paragraph{A sign check on the cited version.}
+Theorem 1.3(3) of Li and Zhang, arXiv:2411.13068v3, prints a positive logarithmic coefficient for \(1-p_n\) and a negative one for \(r_n-r_*\). These signs already disagree with the first parameter equation. Indeed, if
+\[
+ 1-p_n=d_2/n^2+d_3(\log n)/n^3+o((\log n)/n^3),
+\]
+then \(r_n=r_*\prod_{k\ge n}[1+b(1-p_k)]\). Taking logarithms introduces \(O(\sum_{k\ge n}k^{-4})\). By integral comparison the tails of \(k^{-2}\) and \(k^{-3}\log k\) are \(1/n+O(n^{-2})\) and \((\log n)/(2n^2)+O(n^{-2})\), respectively. The little-oh error sums to \(o((\log n)/n^2)\) by a tail supremum bound. Exponentiating adds \(O(n^{-2})\), so \(r_n-r_*\) has logarithmic coefficient \(b^2d_3/(2m)\), of the same sign as \(d_3\) when nonzero. Theorem \ref{geom} gives \(d_3=-8(m+1)/(3b^3)\) from the parameter equations.
+
+\appendix
+\section{Left-edge asymptotics for deterministic offspring}
+Let \(a_n=1/\mu_n\), \(g_k=a_n(1-a_n)^{k-1}\) and \(\delta_k=p_k-g_k\), with generation \(n\) suppressed in the three coefficient sequences.
+
+\begin{theorem}[Standard binary and ternary critical laws]\label{binary}
+Let \(m\in\{2,3\}\) and give \(X_0\) mass \([1+(2m-3)m^2]^{-1}\) at 2 and its remaining mass at zero. Put \(d_m=(m+1)/(12b)\), \(E_m=-5d_m/2\). Then \(n^2q_n\to4/b^2\), and for each fixed \(k\ge1\),
+\[
+ \mu_n^2\delta_k\to E_m,\qquad n(\Gamma_n-1)\to 2E_m,\qquad
+ \mu_n^3(\delta_{k+1}-\delta_k)\to 39d_m/4 .
+\]
+There is a law-dependent constant \(C_\mu\) such that
+\begin{align*}
+ e_n&=\frac{2}{bn}+\frac{12d_m\log n-4C_\mu}{bn^2}
+          +O(\log^2 n/n^3),\\
+ q_n&=\frac{4}{b^2 n^2}
+    +\frac{48d_m\log n-16C_\mu-20d_m}{b^2 n^3}+O(\log^2 n/n^4).
+\end{align*}
+\end{theorem}
+\begin{proof}
+We use the explicit one-step estimates and integer interval certificates in project notes H6 and H9. With \(a=a_n\), set \(v(z)=az/[1-(1-a)z]\) and \(K(z)=(1-v(z))^{-2}\sum_{k\ge1}\delta_kz^k\). For either offspring number the sufficient entrance inequalities are
+\[
+ a\le1/450,\qquad \mathcal X_n:=a^{-1}\sup_{k\ge1}(1+ak/2)^4
+                         \big|[z^k]K(z)\big|\le1/320.
+\]
+The following upper endpoints include every lattice site, with outward rounding.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(m\)&\(\Prob(X_0=2)\)&\(a_{1000}\)&\(\mathcal X_{1000}\)\\
+\midrule
+2 & \(1/5\)  & 0.002014298899 & 0.001277330441\\
+3 & \(1/28\) & 0.002006991270 & 0.000847976710\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof encloses the tilted masses on a finite prefix by integer polynomial convolution and bounds the remaining weighted tail by an exponential moment. Both input laws were checked at two integer precisions. The verification programs and interval outputs accompany notes H6 and H9. Their stability estimates propagate \(\sup_k(1+a_nk)^4|[z^k]K(z)|=O(a_n^2)\) to all later generations.
+
+Under this bound, note H7 sums the terms in the lattice recursion arriving at each site from earlier generations. It gives \(|\delta_k/a^2-E_m|\le C(ak+n^{-1}\log n)\) and \(\mu_n\sim n/2\). Put \(s=\sum_{k\ge1}m^{-k}p_k\), \(s_g=a/(b+a)\). Summing the bound yields \(s-s_g=E_m a^2/b+O(a^2n^{-1}\log n)\). Lemma \ref{mean} first gives \(\mu_n=n/2+O(\log n)\). Reinsert \(\delta_1/a=E_m a+O(n^{-2}\log n)\) into the lemma to get \(\mu'-\mu=1/2-3d_m/n+O(n^{-2}\log n)\). Summation gives \(\mu_n=n/2-3d_m\log n+C_\mu+O(n^{-1}\log n)\). From \(B=(b/a-1+s)^{-1}\), \(e=B(1-s)\), \(s=a/b+O(a^2)\), one obtains \(e=a/b+O(a^3)\). Taking reciprocals in the mean expansion proves the formula for \(e_n\). The identity \(q-e^2=(1+e+B)B(s-s_g)\) in Proposition \ref{stop} yields \(\Gamma_n=1-5d_m/n+O(n^{-2}\log n)\); multiplication by \(e_n^2\) gives the survival expansion. For the spatial difference, project note H8 controls the first difference of each term in the same lattice recursion. Its summable bound gives \(\mu_n^3(\delta_{k+1}-\delta_k)\to39d_m/4\), including for the two laws verified above.
+\end{proof}
+
+\paragraph{Comparison with the earlier predictions.}
+For each fixed \(k\), Theorem~\ref{fourthlog} and its proof establish the two limits predicted by the earlier formal calculation whenever the tilted fourth moment is finite,
+\[
+ \mu_n^2\delta_k\longrightarrow E_m=-\frac{5(m+1)}{24(m-1)},\qquad
+ n(\Gamma_n-1)\longrightarrow 2E_m .
+\]
+The formal calculation assumes a slowly changing profile
+\(p_k=g_k+E_m a^2+f_k a^3+O_k(a^4)\). Substitution in \eqref{update} leaves the common coefficient at order \(a^2\) undetermined. At order \(a^3\) the difference \(f_k-f_{k+1}\) is \([42E_m(m-1)-(m+1)]/[12(m-1)]\). This predicts \(\mu^3(\delta_2-\delta_1)\to13(m+1)/(16(m-1))\). The proof of Theorem~\ref{fourthstep} establishes this slope for every initial law with a finite tilted fourth moment. For \(m=2,3\) it gives \(39/16\) and \(13/8\), respectively. The common additive term in the proposed coefficients \(f_k\) remains undetermined.
+
+The mean formula makes the two coefficients consistent. Writing \(e_n=c/n+c\beta(\log n)/n^2+O(n^{-2})\) gives \(\mu_n=n/2-(\beta/2)\log n+O(1)\). Lemma~\ref{mean} gives the log coefficient \(2(E_m+d_m)\), hence \(\beta=(m+1)/(2b)\). In the proof of Theorem~\ref{fourthlog}, the uniform bound on the fixed-site expansion justifies summation against the geometric weights in Proposition~\ref{stop}.
+
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+ &\multicolumn{2}{c}{\(\mu_n^2\delta_1\)}&\multicolumn{2}{c}{\(n(\Gamma_n-1)\)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(m\)& observed & predicted limit & observed & predicted limit\\
+\midrule
+2 & $-0.6242$ & $-0.6250$ & $-1.2525$ & $-1.2500$\\
+3 & $-0.4161$ & $-0.4167$ & $-0.8335$ & $-0.8333$\\
+5 & $-0.3120$ & $-0.3125$ & $-0.6246$ & $-0.6250$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are archived observations at \(n=2000\), initialized on \(\{0,2\}\) with \(\Prob(X_0=2)=[1+(2m-3)m^2]^{-1}\) to enforce criticality. The recursion evolves the tilted positive masses by finite convolution. The table transcribes experiment 10 in the project records. Theorem~\ref{fourthlog} and its proof give the two limits in all three rows. The full third-order expansion of the tilted masses for general light-tailed inputs remains open.
+
+\clearpage
+\section*{Research provenance and use of AI}
+According to the project owner, Claude Opus 5.5 carried out all original project work through 26 November 2026, including derivations, proofs, literature notes, code and numerical experiments. The formal predictions and the \(n=2000\) observations in this appendix come from that work. Codex prepared the English manuscript, checked the cited preprint formulas, specified the nondegeneracy assumption and revised the one-sided summability proof. Codex proved the lattice stability and left-edge estimates and implemented the two generation-1000 certificates (notes H3--H9, Theorem~\ref{binary}). After consulting \cite{diamond}, Codex derived the centered transform and Weyl identification (H10, Theorem~\ref{amplitude}), then the short-time oscillation estimate and local limit (H11, Theorem~\ref{survival}), and the signed one-generation difference and initial-tail bounds (H12, Theorem~\ref{signedstep}).
+
+Project notes 04 and 10 contain Claude Opus 5.5's formal logarithmic and left-edge coefficient predictions. Codex derived the fourth-moment entry estimate, the weighted convolution remainder, and the summability of the phase correction in Theorem~\ref{fourthlog}, and the signed convolution and higher-order difference estimates in Theorem~\ref{fourthstep} and \eqref{fourthbinaryremainder} (note H13). The earlier binary heavy-tail experiments also motivated the question in Theorem~\ref{tailcorrection}. Codex proved the fractional-moment bound and the explicit survival corrections from an initial tilted tail sum (note H14). Codex then computed the double logarithmic term in Theorem~\ref{doublelogtail} by propagating the initial tail with a logarithmic weight (note H15). Codex proved the absolute summability of the renormalized mean increments and obtained the survival constant and its error bound in Theorem~\ref{summabledoublelog} (note H16). Codex derived the integrated-tail estimate, the signed convergence criteria and the oscillatory example in Theorem~\ref{diniphase} and its discussion (note H17).
+
+\begin{thebibliography}{9}
+\bibitem{CDHLS}
+X. Chen, B. Derrida, Y. Hu, M. Lifshits and Z. Shi.
+\emph{A max-type recursive model: some properties and open questions}.
+\href{https://arxiv.org/abs/1705.04787v2}{arXiv:1705.04787v2} (2019).
+\bibitem{diamond}
+ChatGPT, directed by I. Kortchemski.
+\emph{BKT asymptotics for the quenched free energy of hierarchical pinning}.
+\href{https://hexagonmath.org/pdf/2611.00654v1}{Hexagon:2611.00654v1} (2026).
+\bibitem{EKT}
+J. Eckhardt, A. Kostenko and G. Teschl. \emph{Spectral asymptotics for canonical systems}.
+J. Reine Angew. Math. \textbf{736} (2018), 285--315.
+\href{https://arxiv.org/abs/1412.0277}{arXiv:1412.0277}.
+\bibitem{LZ}
+Z. Li and R. Zhang. \emph{Asymptotic behavior of the generalized Derrida--Retaux recursive model}.
+\href{https://arxiv.org/abs/2411.13068v3}{arXiv:2411.13068v3} (2025).
+\end{thebibliography}
+\end{document}

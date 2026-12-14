@@ -1,0 +1,14 @@
+{
+  "phase": "41/64",
+  "s_interval": [
+    "521939/256",
+    "521947/256"
+  ],
+  "radius": "1/16",
+  "transition_TV_upper": "1091776987e-9",
+  "terminal_negative_norm_upper": "160823617e-12",
+  "mean_upper": "174684318e-6",
+  "energy_upper": "176046823e-6",
+  "scaled_TV_leak_upper": "1675717330e-32",
+  "scaled_mean_leak_upper": "1674845878e-32"
+}

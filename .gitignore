@@ -1,0 +1,24 @@
+# Local research instructions, handover notes and third-party papers
+/AGENT.md
+/AGENTS.md
+/交接文档-*.md
+/论文PDF/
+/_to_delete/
+
+# Local binaries, virtual environments and caches
+/84-H70-check/exit-runtime/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+
+# LaTeX build files
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc

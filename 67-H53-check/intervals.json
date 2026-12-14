@@ -1,0 +1,549 @@
+{
+  "meaning": "Interval fields have outward endpoints. Phase diagnostic and radius_from_survival are floating point shape comparisons. log is natural except fields labelled log2.",
+  "rows": [
+    {
+      "N": 80,
+      "L": 20,
+      "i": 181,
+      "K": 100,
+      "M": 400,
+      "bits": 731,
+      "G_3_over_2": [
+        "1.01345103352592",
+        "1.01345103352593"
+      ],
+      "log2_E_excess": [
+        "-97.56257246",
+        "-97.56257245"
+      ],
+      "true_free_energy_center_minus_i": [
+        "30.3994494428",
+        "30.3994494429"
+      ],
+      "radius_from_survival_float": 27.1822030782826,
+      "sec": 1.64,
+      "probes": {
+        "0": {
+          "z": "0",
+          "tilted_tail": [
+            "0.0054136563",
+            "0.0054136564"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.5413656372",
+            "0.5413656373"
+          ],
+          "linear_coefficient_readout": [
+            "2.0932522825",
+            "2.0932522826"
+          ],
+          "effective_phase_diagnostic_float": -12.185011974344425
+        },
+        "10": {
+          "z": "1/2",
+          "tilted_tail": [
+            "0.0101608454",
+            "0.0101608455"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.3737966155",
+            "0.3737966156"
+          ],
+          "linear_coefficient_readout": [
+            "1.9053691717",
+            "1.9053691718"
+          ],
+          "effective_phase_diagnostic_float": -13.631294298233671
+        },
+        "20": {
+          "z": "1",
+          "tilted_tail": [
+            "0.0189852519",
+            "0.0189852520"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.2569374452",
+            "0.2569374453"
+          ],
+          "linear_coefficient_readout": [
+            "1.6957052448",
+            "1.6957052449"
+          ],
+          "effective_phase_diagnostic_float": -14.51936297313822
+        },
+        "40": {
+          "z": "2",
+          "tilted_tail": [
+            "0.0655618003",
+            "0.0655618004"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.1200806259",
+            "0.1200806260"
+          ],
+          "linear_coefficient_readout": [
+            "1.3386794854",
+            "1.3386794855"
+          ],
+          "effective_phase_diagnostic_float": -15.559867169419077
+        },
+        "100": {
+          "z": "5",
+          "tilted_tail": [
+            "2.5399190144",
+            "2.5399190145"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0115312144",
+            "0.0115312145"
+          ],
+          "linear_coefficient_readout": [
+            "0.7519114387",
+            "0.7519114388"
+          ],
+          "effective_phase_diagnostic_float": -16.806506071100394
+        },
+        "200": {
+          "z": "10",
+          "tilted_tail": [
+            "994.7424237819",
+            "994.7424237820"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0002050316",
+            "0.0002050317"
+          ],
+          "linear_coefficient_readout": [
+            "0.4148329494",
+            "0.4148329495"
+          ],
+          "effective_phase_diagnostic_float": -17.461403934734374
+        },
+        "400": {
+          "z": "20",
+          "tilted_tail": [
+            "117885065.2627688925",
+            "117885065.2627688926"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0000000500",
+            "0.0000000501"
+          ],
+          "linear_coefficient_readout": [
+            "0.2173379999",
+            "0.2173380000"
+          ],
+          "effective_phase_diagnostic_float": -17.86296350007911
+        }
+      }
+    },
+    {
+      "N": 160,
+      "L": 26,
+      "i": 376,
+      "K": 130,
+      "M": 520,
+      "bits": 1046,
+      "G_3_over_2": [
+        "1.00748818136953",
+        "1.00748818136954"
+      ],
+      "log2_E_excess": [
+        "-127.73581906",
+        "-127.73581905"
+      ],
+      "true_free_energy_center_minus_i": [
+        "39.0135020548",
+        "39.0135020549"
+      ],
+      "radius_from_survival_float": 35.63369736852804,
+      "sec": 7.1,
+      "probes": {
+        "0": {
+          "z": "0",
+          "tilted_tail": [
+            "0.0031502006",
+            "0.0031502007"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.5323839098",
+            "0.5323839099"
+          ],
+          "linear_coefficient_readout": [
+            "2.3955865920",
+            "2.3955865921"
+          ],
+          "effective_phase_diagnostic_float": -13.010598148847858
+        },
+        "13": {
+          "z": "1/2",
+          "tilted_tail": [
+            "0.0061511779",
+            "0.0061511780"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.3824287342",
+            "0.3824287343"
+          ],
+          "linear_coefficient_readout": [
+            "2.1092023635",
+            "2.1092023636"
+          ],
+          "effective_phase_diagnostic_float": -13.804074961509743
+        },
+        "26": {
+          "z": "1",
+          "tilted_tail": [
+            "0.0119719225",
+            "0.0119719226"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.2738177767",
+            "0.2738177768"
+          ],
+          "linear_coefficient_readout": [
+            "1.8601075048",
+            "1.8601075049"
+          ],
+          "effective_phase_diagnostic_float": -14.288468618284115
+        },
+        "52": {
+          "z": "2",
+          "tilted_tail": [
+            "0.0449854526",
+            "0.0449854527"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.1392454048",
+            "0.1392454049"
+          ],
+          "linear_coefficient_readout": [
+            "1.4698754032",
+            "1.4698754033"
+          ],
+          "effective_phase_diagnostic_float": -14.853191980235042
+        },
+        "130": {
+          "z": "5",
+          "tilted_tail": [
+            "2.2788439320",
+            "2.2788439321"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0174846309",
+            "0.0174846310"
+          ],
+          "linear_coefficient_readout": [
+            "0.8389006474",
+            "0.8389006475"
+          ],
+          "effective_phase_diagnostic_float": -15.524584703350902
+        },
+        "260": {
+          "z": "10",
+          "tilted_tail": [
+            "1435.7231809770",
+            "1435.7231809771"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0005001125",
+            "0.0005001126"
+          ],
+          "linear_coefficient_readout": [
+            "0.4654922895",
+            "0.4654922896"
+          ],
+          "effective_phase_diagnostic_float": -15.872093348756268
+        },
+        "520": {
+          "z": "20",
+          "tilted_tail": [
+            "465992692.2615039024",
+            "465992692.2615039025"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0000003345",
+            "0.0000003346"
+          ],
+          "linear_coefficient_readout": [
+            "0.2439512160",
+            "0.2439512161"
+          ],
+          "effective_phase_diagnostic_float": -16.07938585519094
+        }
+      }
+    },
+    {
+      "N": 320,
+      "L": 34,
+      "i": 770,
+      "K": 170,
+      "M": 680,
+      "bits": 1600,
+      "G_3_over_2": [
+        "1.00433059385055",
+        "1.00433059385056"
+      ],
+      "log2_E_excess": [
+        "-167.99820157",
+        "-167.99820156"
+      ],
+      "true_free_energy_center_minus_i": [
+        "49.6940799357",
+        "49.6940799358"
+      ],
+      "radius_from_survival_float": 45.98540484468317,
+      "sec": 32.02,
+      "probes": {
+        "0": {
+          "z": "0",
+          "tilted_tail": [
+            "0.0018915593",
+            "0.0018915594"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.5466606401",
+            "0.5466606402"
+          ],
+          "linear_coefficient_readout": [
+            "2.6721013354",
+            "2.6721013355"
+          ],
+          "effective_phase_diagnostic_float": -13.434432340348502
+        },
+        "17": {
+          "z": "1/2",
+          "tilted_tail": [
+            "0.0038127873",
+            "0.0038127874"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.4053647121",
+            "0.4053647122"
+          ],
+          "linear_coefficient_readout": [
+            "2.3366244471",
+            "2.3366244472"
+          ],
+          "effective_phase_diagnostic_float": -13.865894730678576
+        },
+        "34": {
+          "z": "1",
+          "tilted_tail": [
+            "0.0076653810",
+            "0.0076653811"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.2998075942",
+            "0.2998075943"
+          ],
+          "linear_coefficient_readout": [
+            "2.0635590333",
+            "2.0635590334"
+          ],
+          "effective_phase_diagnostic_float": -14.128265305105081
+        },
+        "68": {
+          "z": "2",
+          "tilted_tail": [
+            "0.0307820943",
+            "0.0307820944"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.1629363864",
+            "0.1629363865"
+          ],
+          "linear_coefficient_readout": [
+            "1.6446243127",
+            "1.6446243128"
+          ],
+          "effective_phase_diagnostic_float": -14.434122530291361
+        },
+        "170": {
+          "z": "5",
+          "tilted_tail": [
+            "1.9201397591",
+            "1.9201397592"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0251933467",
+            "0.0251933468"
+          ],
+          "linear_coefficient_readout": [
+            "0.9576277694",
+            "0.9576277695"
+          ],
+          "effective_phase_diagnostic_float": -14.79980301303669
+        },
+        "340": {
+          "z": "10",
+          "tilted_tail": [
+            "1742.2620697921",
+            "1742.2620697922"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0010378191",
+            "0.0010378192"
+          ],
+          "linear_coefficient_readout": [
+            "0.5352859676",
+            "0.5352859677"
+          ],
+          "effective_phase_diagnostic_float": -14.991480090664417
+        },
+        "680": {
+          "z": "20",
+          "tilted_tail": [
+            "1217219926.8995390290",
+            "1217219926.8995390291"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0000014944",
+            "0.0000014945"
+          ],
+          "linear_coefficient_readout": [
+            "0.2806787626",
+            "0.2806787627"
+          ],
+          "effective_phase_diagnostic_float": -15.108443815347798
+        }
+      }
+    },
+    {
+      "N": 640,
+      "L": 42,
+      "i": 1566,
+      "K": 210,
+      "M": 840,
+      "bits": 2556,
+      "G_3_over_2": [
+        "1.00280010666239",
+        "1.00280010666240"
+      ],
+      "log2_E_excess": [
+        "-208.35162536",
+        "-208.35162535"
+      ],
+      "true_free_energy_center_minus_i": [
+        "60.5006426173",
+        "60.5006426174"
+      ],
+      "radius_from_survival_float": 56.47727711372103,
+      "sec": 119.89,
+      "probes": {
+        "0": {
+          "z": "0",
+          "tilted_tail": [
+            "0.0012540431",
+            "0.0012540432"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.5530330424",
+            "0.5530330425"
+          ],
+          "linear_coefficient_readout": [
+            "2.9053168266",
+            "2.9053168267"
+          ],
+          "effective_phase_diagnostic_float": -13.680001916672216
+        },
+        "21": {
+          "z": "1/2",
+          "tilted_tail": [
+            "0.0025683298",
+            "0.0025683299"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.4166725589",
+            "0.4166725590"
+          ],
+          "linear_coefficient_readout": [
+            "2.5277797401",
+            "2.5277797402"
+          ],
+          "effective_phase_diagnostic_float": -13.884138107339798
+        },
+        "42": {
+          "z": "1",
+          "tilted_tail": [
+            "0.0052486164",
+            "0.0052486165"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.3132524373",
+            "0.3132524374"
+          ],
+          "linear_coefficient_readout": [
+            "2.2319538565",
+            "2.2319538566"
+          ],
+          "effective_phase_diagnostic_float": -14.010067909610248
+        },
+        "84": {
+          "z": "2",
+          "tilted_tail": [
+            "0.0218009406",
+            "0.0218009407"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.1760904873",
+            "0.1760904874"
+          ],
+          "linear_coefficient_readout": [
+            "1.7851566954",
+            "1.7851566955"
+          ],
+          "effective_phase_diagnostic_float": -14.159844558559563
+        },
+        "210": {
+          "z": "5",
+          "tilted_tail": [
+            "1.5139925336",
+            "1.5139925337"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0303122032",
+            "0.0303122033"
+          ],
+          "linear_coefficient_readout": [
+            "1.0505065400",
+            "1.0505065401"
+          ],
+          "effective_phase_diagnostic_float": -14.346074659198456
+        },
+        "420": {
+          "z": "10",
+          "tilted_tail": [
+            "1663.3734796347",
+            "1663.3734796348"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0015119545",
+            "0.0015119546"
+          ],
+          "linear_coefficient_readout": [
+            "0.5900220811",
+            "0.5900220812"
+          ],
+          "effective_phase_diagnostic_float": -14.44936726505442
+        },
+        "840": {
+          "z": "20",
+          "tilted_tail": [
+            "1748588282.2118403685",
+            "1748588282.2118403686"
+          ],
+          "ratio_to_4exp2z_over_L2": [
+            "0.0000032760",
+            "0.0000032761"
+          ],
+          "linear_coefficient_readout": [
+            "0.3095261623",
+            "0.3095261624"
+          ],
+          "effective_phase_diagnostic_float": -14.517396494989061
+        }
+      }
+    }
+  ]
+}

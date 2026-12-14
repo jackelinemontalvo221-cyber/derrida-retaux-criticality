@@ -1,0 +1,324 @@
+[
+  {
+    "N": 20,
+    "verified_through": 45,
+    "bits": 157,
+    "all_sign_changes": [
+      1,
+      27
+    ],
+    "min_generation": 27,
+    "vertex_interpolation": 27.324635735497456,
+    "delay_at_vertex": 2.1918945067791107,
+    "delay_after_log": -2.301703903551876,
+    "widest_probability_interval": 1.665360819508944e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 10,
+        "N_times_relative_error": -1.6734203828028482,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 20,
+        "N_times_relative_error": -0.05793804609928843,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 30,
+        "N_times_relative_error": -2.5591210894446115,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 35,
+        "N_times_relative_error": -5.0657542632978,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 40,
+        "N_times_relative_error": -8.847812381173236,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 25,
+        "N_times_relative_error": -0.9408430750067498,
+        "predicted_slope": 0.031111939285757794
+      }
+    }
+  },
+  {
+    "N": 40,
+    "verified_through": 85,
+    "bits": 197,
+    "all_sign_changes": [
+      1,
+      53
+    ],
+    "min_generation": 53,
+    "vertex_interpolation": 53.47118809864471,
+    "delay_at_vertex": 3.20570564120802,
+    "delay_after_log": -2.3276135399628846,
+    "widest_probability_interval": 1.8501570427843897e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 20,
+        "N_times_relative_error": 1.937399104622708,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 40,
+        "N_times_relative_error": 0.9549440017917288,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 60,
+        "N_times_relative_error": -3.396208765747848,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 70,
+        "N_times_relative_error": -7.182512138244848,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 80,
+        "N_times_relative_error": -13.233688883741577,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 50,
+        "N_times_relative_error": -0.8319363207535124,
+        "predicted_slope": 0.031111939285757794
+      }
+    }
+  },
+  {
+    "N": 80,
+    "verified_through": 165,
+    "bits": 277,
+    "all_sign_changes": [
+      1,
+      105
+    ],
+    "min_generation": 105,
+    "vertex_interpolation": 104.76067898885195,
+    "delay_at_vertex": 4.22971407397857,
+    "delay_after_log": -2.3433258780322515,
+    "widest_probability_interval": 2.2250384797563513e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 40,
+        "N_times_relative_error": 5.829422936987054,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 80,
+        "N_times_relative_error": 1.884655363182759,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 120,
+        "N_times_relative_error": -4.362476444907815,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 140,
+        "N_times_relative_error": -9.519282452566022,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 160,
+        "N_times_relative_error": -18.2125856618069,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 101,
+        "N_times_relative_error": -0.9757621026163665,
+        "predicted_slope": -0.027483016553475962
+      }
+    }
+  },
+  {
+    "N": 160,
+    "verified_through": 325,
+    "bits": 437,
+    "all_sign_changes": [
+      1,
+      206
+    ],
+    "min_generation": 206,
+    "vertex_interpolation": 206.3226263135919,
+    "delay_at_vertex": 5.260696483845152,
+    "delay_after_log": -2.352064239005588,
+    "widest_probability_interval": 2.3704292752252716e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 80,
+        "N_times_relative_error": 9.612491483269885,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 160,
+        "N_times_relative_error": 2.7466211094504445,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 240,
+        "N_times_relative_error": -5.362110698309817,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 280,
+        "N_times_relative_error": -11.879334081090196,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 320,
+        "N_times_relative_error": -23.277392304908844,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 201,
+        "N_times_relative_error": -0.9591476256404441,
+        "predicted_slope": 0.0018143506224351162
+      }
+    }
+  },
+  {
+    "N": 320,
+    "verified_through": 645,
+    "bits": 757,
+    "all_sign_changes": [
+      1,
+      408
+    ],
+    "min_generation": 408,
+    "vertex_interpolation": 408.4196286896525,
+    "delay_at_vertex": 6.295769030158965,
+    "delay_after_log": -2.356712463531693,
+    "widest_probability_interval": 2.5285376815500317e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 160,
+        "N_times_relative_error": 13.249552472991226,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 320,
+        "N_times_relative_error": 3.577789440125656,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 480,
+        "N_times_relative_error": -6.34153224590257,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 560,
+        "N_times_relative_error": -14.15503289587857,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 640,
+        "N_times_relative_error": -28.0973706239957,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 402,
+        "N_times_relative_error": -1.0272629627927188,
+        "predicted_slope": 0.0018143506224351162
+      }
+    }
+  },
+  {
+    "N": 640,
+    "verified_through": 1285,
+    "bits": 1397,
+    "all_sign_changes": [
+      1,
+      812
+    ],
+    "min_generation": 812,
+    "vertex_interpolation": 811.5808178427391,
+    "delay_at_vertex": 7.333098523752028,
+    "delay_after_log": -2.359103740778547,
+    "widest_probability_interval": 2.7078060229440325e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 320,
+        "N_times_relative_error": 16.80655415945779,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 640,
+        "N_times_relative_error": 4.402547999119264,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 960,
+        "N_times_relative_error": -7.282613981269392,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 1120,
+        "N_times_relative_error": -16.316922448056204,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 1280,
+        "N_times_relative_error": -32.566021263025675,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 804,
+        "N_times_relative_error": -1.0854827684990909,
+        "predicted_slope": 0.0018143506224351162
+      }
+    }
+  },
+  {
+    "N": 1280,
+    "verified_through": 2565,
+    "bits": 2677,
+    "all_sign_changes": [
+      1,
+      1617
+    ],
+    "min_generation": 1617,
+    "vertex_interpolation": 1616.8670452096583,
+    "delay_at_vertex": 8.371606571684197,
+    "delay_after_log": -2.3603164636862974,
+    "widest_probability_interval": 2.893549142742406e-33,
+    "outer_probes": {
+      "0.50000": {
+        "n": 640,
+        "N_times_relative_error": 20.338021837648057,
+        "predicted_slope": 5.197617283124856
+      },
+      "1.00000": {
+        "n": 1280,
+        "N_times_relative_error": 5.23204928030367,
+        "predicted_slope": 1.2460253147044822
+      },
+      "1.50000": {
+        "n": 1920,
+        "N_times_relative_error": -8.186256188219119,
+        "predicted_slope": -1.177305720158413
+      },
+      "1.75000": {
+        "n": 2240,
+        "N_times_relative_error": -18.376970260557783,
+        "predicted_slope": -2.658541197176032
+      },
+      "2.00000": {
+        "n": 2560,
+        "N_times_relative_error": -36.71485378725663,
+        "predicted_slope": -5.019930481140568
+      },
+      "1.25664": {
+        "n": 1608,
+        "N_times_relative_error": -1.1289670296045529,
+        "predicted_slope": 0.0018143506224351162
+      }
+    }
+  }
+]

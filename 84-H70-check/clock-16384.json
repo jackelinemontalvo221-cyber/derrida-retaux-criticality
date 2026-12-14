@@ -1,0 +1,42 @@
+{
+  "generation": 16384,
+  "shape_certificate": "tail-shape-16384.json",
+  "exit_certificate": "exit-60.json",
+  "uniform_shape": "39/500",
+  "sqrt_profile_bound": [
+    "0.0779999999999",
+    "0.0780000000001"
+  ],
+  "moment_clock_before_tail": [
+    "1.6246438879849",
+    "1.6246438879858"
+  ],
+  "critical_tail": [
+    "-0.0000000018519",
+    "0.0000000850266"
+  ],
+  "critical_constant": [
+    "1.6246438861330",
+    "1.6246439730124"
+  ],
+  "raw_mean_tail": [
+    "-0.0006074223354",
+    "-0.0006073354552"
+  ],
+  "H31_estimator_error": [
+    "-0.0000001926006",
+    "-0.0000001057203"
+  ],
+  "R_infinity": [
+    "-5.8688407587725",
+    "-5.8688405850039"
+  ],
+  "rounding": {
+    "decimal_places": 6,
+    "value": "-5.868841",
+    "next_rounded_integers": [
+      -58688408,
+      -58688406
+    ]
+  }
+}

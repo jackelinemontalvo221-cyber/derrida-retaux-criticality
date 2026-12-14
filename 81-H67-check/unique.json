@@ -1,0 +1,42 @@
+{
+  "min": {
+    "phase": [
+      "0.1404672527",
+      "0.1404802933"
+    ],
+    "Gamma": [
+      "-0.00000000173209878949803",
+      "-0.00000000173209561111276"
+    ],
+    "natural_coordinate_curvature_window": [
+      "0.140300",
+      "0.140650"
+    ],
+    "sign_of_phase_second_derivative": 1,
+    "phase_second_derivative_magnitude": [
+      "0.00000018575394576742",
+      "0.00000018906148799422"
+    ],
+    "number_of_global_extrema_of_this_type_modulo_one": 1
+  },
+  "max": {
+    "phase": [
+      "0.6404672173",
+      "0.6404802580"
+    ],
+    "Gamma": [
+      "0.00000000776216596855803",
+      "0.00000000776216914692933"
+    ],
+    "natural_coordinate_curvature_window": [
+      "0.640300",
+      "0.640650"
+    ],
+    "sign_of_phase_second_derivative": -1,
+    "phase_second_derivative_magnitude": [
+      "0.00000018575394576742",
+      "0.00000018906148799422"
+    ],
+    "number_of_global_extrema_of_this_type_modulo_one": 1
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "u_intervals": {
+    "9/64": [
+      "0.140300",
+      "0.140650"
+    ],
+    "41/64": [
+      "0.640300",
+      "0.640650"
+    ]
+  },
+  "finite_proxy": {
+    "second_derivative_error_upper": "0.0000000000013547812930",
+    "first_derivative_error_upper": "0.0000000000000002787313",
+    "curvature_magnitude": [
+      "0.00000018740048919315",
+      "0.00000018741492048496"
+    ],
+    "extremal_phases_if_true_clock": {
+      "min": [
+        "0.140473682",
+        "0.140473838"
+      ],
+      "max": [
+        "0.640473682",
+        "0.640473838"
+      ]
+    },
+    "phase_curvature_magnitude_if_true_clock": [
+      "0.00000018740047242402",
+      "0.00000018741493725539"
+    ]
+  },
+  "conditional_true_normalized_energy": {
+    "disk_radius_1_over_200_norm_200": {
+      "second_derivative_error_upper": "0.0000001204603039997344",
+      "first_derivative_error_upper": "0.0000000000236781864087",
+      "curvature_magnitude": [
+        "0.00000001361566914723",
+        "0.00000036120225121759"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140291402",
+          "0.140656118"
+        ],
+        "max": [
+          "0.640291402",
+          "0.640656118"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000001361566792747",
+        "0.00000036120228357602"
+      ]
+    },
+    "disk_radius_1_over_100_norm_1e9": {
+      "second_derivative_error_upper": "0.0000000586214701806699",
+      "first_derivative_error_upper": "0.0000000000149061443489",
+      "curvature_magnitude": [
+        "0.00000010282988425369",
+        "0.00000027198674722443"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140358932",
+          "0.140588588"
+        ],
+        "max": [
+          "0.640358932",
+          "0.640588588"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000010282987504554",
+        "0.00000027198677158013"
+      ]
+    },
+    "core_disk_radius_1_over_100_norm_500_tail_derivatives_1e-9": {
+      "second_derivative_error_upper": "0.0000000582033718325544",
+      "first_derivative_error_upper": "0.0000000010078156526083",
+      "curvature_magnitude": [
+        "0.00000010343307014687",
+        "0.00000027138355261696"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.132715174",
+          "0.148232346"
+        ],
+        "max": [
+          "0.632715174",
+          "0.648232346"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000010343306044022",
+        "0.00000027138357808490"
+      ]
+    },
+    "core_disk_radius_1_over_100_norm_1e9_tail_derivatives_1e-9": {
+      "second_derivative_error_upper": "0.0000000596214701806699",
+      "first_derivative_error_upper": "0.0000000010149061443489",
+      "curvature_magnitude": [
+        "0.00000010138719503436",
+        "0.00000027342945728644"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.132660589",
+          "0.148286931"
+        ],
+        "max": [
+          "0.632660589",
+          "0.648286931"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000010138718551658",
+        "0.00000027342948295477"
+      ]
+    }
+  },
+  "lobatto": {
+    "true_energy_disk_1_over_16_norm_366": {
+      "second_derivative_error_upper": "0.0000000011426448463505",
+      "first_derivative_error_upper": "0.0000000000008469694401",
+      "curvature_magnitude": [
+        "0.00000018575396238989",
+        "0.00000018906147107576"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.1404672527",
+          "0.1404802933"
+        ],
+        "max": [
+          "0.6404672173",
+          "0.6404802580"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000018575394576742",
+        "0.00000018906148799422"
+      ]
+    },
+    "true_energy_disk_1_over_64_norm_334": {
+      "second_derivative_error_upper": "0.0000000108465163054906",
+      "first_derivative_error_upper": "0.0000000000027035220489",
+      "curvature_magnitude": [
+        "0.00000017175429224320",
+        "0.00000020306134347709"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140452872",
+          "0.140494648"
+        ],
+        "max": [
+          "0.640452872",
+          "0.640494648"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000017175427687213",
+        "0.00000020306136164998"
+      ]
+    },
+    "full_disk_1_over_100_norm_500": {
+      "second_derivative_error_upper": "0.0000000269165204702967",
+      "first_derivative_error_upper": "0.0000000000042503733948",
+      "curvature_magnitude": [
+        "0.00000014857027146246",
+        "0.00000022624569919970"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140440964",
+          "0.140506556"
+        ],
+        "max": [
+          "0.640440964",
+          "0.640506556"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000014857025816524",
+        "0.00000022624571944897"
+      ]
+    },
+    "full_disk_1_over_64_norm_500": {
+      "second_derivative_error_upper": "0.0000000110250067846336",
+      "first_derivative_error_upper": "0.0000000000027202389727",
+      "curvature_magnitude": [
+        "0.00000017149678596410",
+        "0.00000020331885347641"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140452743",
+          "0.140494777"
+        ],
+        "max": [
+          "0.640452743",
+          "0.640494777"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000017149677061606",
+        "0.00000020331887167236"
+      ]
+    },
+    "split_disk_1_over_100_norm_500": {
+      "second_derivative_error_upper": "0.0000000279165204702967",
+      "first_derivative_error_upper": "0.0000000000042603733948",
+      "curvature_magnitude": [
+        "0.00000014712758230427",
+        "0.00000022768840920056"
+      ],
+      "extremal_phases_if_true_clock": {
+        "min": [
+          "0.140440887",
+          "0.140506633"
+        ],
+        "max": [
+          "0.640440887",
+          "0.640506633"
+        ]
+      },
+      "phase_curvature_magnitude_if_true_clock": [
+        "0.00000014712756913616",
+        "0.00000022768842957898"
+      ]
+    }
+  },
+  "true_symmetric_difference_step_floor": "0.00015"
+}

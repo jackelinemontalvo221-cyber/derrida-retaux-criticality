@@ -1,0 +1,26 @@
+{
+  "verified_strip_half_width": "1/32",
+  "normalized_residual_norm_bound": "381",
+  "strip_log_majorant": 37,
+  "global_real_error": "169/1000000000000000",
+  "first_harmonic_stationary_points_radius": "1/50000000",
+  "collar_centers": [
+    "877961/6250000",
+    "4002961/6250000"
+  ],
+  "collar_half_width": "7/500",
+  "collars": {
+    "model_abs_derivative_lower": "0.000000000022563076215",
+    "derivative_error_upper": "0.000000000005006215959",
+    "abs_Jprime_lower": "0.000000000017556860257",
+    "abs_Gammaprime_lower": "0.000000000025329091182"
+  },
+  "far_arcs": {
+    "model_abs_derivative_lower": "0.000000001816255241973",
+    "derivative_error_upper": "0.000000000200096000000",
+    "abs_Jprime_lower": "0.000000001616159241973",
+    "abs_Gammaprime_lower": "0.000000002331615346086"
+  },
+  "physical_derivative_denominator_lower": "0.693139972193669478461",
+  "physical_derivative_denominator_upper": "0.693150027806430523229"
+}

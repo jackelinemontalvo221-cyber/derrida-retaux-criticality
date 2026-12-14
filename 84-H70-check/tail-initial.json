@@ -1,0 +1,5 @@
+{
+  "n": 1000,
+  "cutoff": 32000,
+  "normalized_shape_error": "1/50"
+}

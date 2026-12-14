@@ -1,0 +1,25 @@
+{
+  "stationary_points_per_period": 2,
+  "valley_phase": [
+    "0.1404672527",
+    "0.1404802933"
+  ],
+  "peak_phase": [
+    "0.6404672173",
+    "0.6404802580"
+  ],
+  "Gamma_prime_sign_valley_to_peak": 1,
+  "Gamma_prime_sign_peak_to_next_valley": -1,
+  "physical_derivative_lower_magnitude_on_far_arcs": "0.000000002331615346086",
+  "physical_derivative_lower_magnitude_on_the_four_collars": "0.000000000025329091182",
+  "global_residual_derivative_bound_Cauchy": "0.000000000544061024",
+  "far_residual_margin_Cauchy": "0.000000001272194217",
+  "Gamma_prime_at_integer_phase_Cauchy": [
+    "-0.0000000238236479",
+    "-0.0000000222537261"
+  ],
+  "Gamma_prime_at_integer_phase": [
+    "-0.0000000233274061",
+    "-0.0000000227499679"
+  ]
+}

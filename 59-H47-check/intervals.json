@@ -1,0 +1,23 @@
+{
+  "initial_law": "P(X0=2)=1/5+1/D, P(X0=0)=4/5-1/D",
+  "free_energy": "limit of 2^(-i) E[X_i]",
+  "interval_rounding": "outward for both F and log(F)/sqrt(D)",
+  "recurrence": "Only original (untilted) probabilities are used. The index retained at generation i runs from 0 to H-1-i. Integer squares are computed with carry-free packing. Exact finite-height comparison laws are checked before each run.",
+  "reproduce_row": "python verify.py --D D --height H --bits b [--gmp] [--hex]",
+  "timing": "Core recurrence wall seconds from these runs. The optional GMP backend and Python integers compute exact squares.",
+  "columns": ["D", "H", "fractional_bits", "backend", "seconds", "F_lower", "F_upper", "log_scaled_lower", "log_scaled_upper"],
+  "rows": [
+    [100, 62, 220, "Python", 0.007, "3.80928019092e-9", "3.80928019115e-9", "-1.938582559193", "-1.938582559186"],
+    [400, 92, 280, "Python", 0.027, "1.90106690185e-17", "1.90106690188e-17", "-1.925076566252", "-1.925076566251"],
+    [1600, 152, 400, "Python", 0.186, "2.45671589047e-33", "2.45671589048e-33", "-1.877162065367", "-1.877162065366"],
+    [6400, 272, 640, "Python", 1.691, "2.30369325557e-64", "2.30369325558e-64", "-1.831636654416", "-1.831636654415"],
+    [25600, 480, 576, "Python", 6.342, "1.17081229904e-125", "1.17081229905e-125", "-1.797908992773", "-1.797908992772"],
+    [102400, 890, 990, "Python", 72.654, "1.76805052338e-247", "1.76805052339e-247", "-1.775527001342", "-1.775527001341"],
+    [409600, 1720, 1856, "GMP", 38.771, "2.36874660810e-490", "2.36874660811e-490", "-1.761569272827", "-1.761569272826"],
+    [1638400, 3380, 3510, "GMP", 392.156, "2.50350448650e-975", "2.50350448651e-975", "-1.753205292285", "-1.753205292284"]
+  ],
+  "independent_precision_checks": [
+    {"D": 6400, "H": 288, "fractional_bits": 740, "backend": "GMP", "seconds": 0.312, "result": "same displayed enclosure as the Python row"},
+    {"D": 102400, "H": 925, "fractional_bits": 1073, "backend": "GMP", "seconds": 5.870, "result": "same displayed enclosure as the Python row"}
+  ]
+}

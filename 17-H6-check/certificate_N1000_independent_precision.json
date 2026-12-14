@@ -1,0 +1,15 @@
+{
+  "generation": 1000,
+  "cutoff": 35000,
+  "precision_bits": 159,
+  "weight": "(1+a*k/2)^4",
+  "backend": "gmp",
+  "a_upper": "0.002014298899",
+  "norm_upper": "0.001277330441",
+  "prefix_norm_upper": "0.001277330441",
+  "tail_norm_upper": "0.000000000001",
+  "prefix_max_bound_at": 133,
+  "prefix_l1_error_upper": "0.000000000000000000000000001",
+  "a_ok_1_450": true,
+  "norm_ok_1_320": true
+}

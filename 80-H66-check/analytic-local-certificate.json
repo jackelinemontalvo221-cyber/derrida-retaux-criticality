@@ -1,0 +1,20 @@
+[
+  {
+    "j": "9/64",
+    "M": 2048,
+    "radius": "1/8",
+    "start": "2087245/1024",
+    "end": "2087277/1024",
+    "norm_millionths_upper": 161444265,
+    "error_times_1e28_upper": 3712
+  },
+  {
+    "j": "41/64",
+    "M": 2048,
+    "radius": "1/8",
+    "start": "521939/256",
+    "end": "521947/256",
+    "norm_millionths_upper": 161461355,
+    "error_times_1e28_upper": 13171
+  }
+]
