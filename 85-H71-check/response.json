@@ -1,0 +1,14 @@
+{
+  "normalized_first_response_oscillation": [
+    "0.0000000590768529",
+    "0.0000000602315968"
+  ],
+  "J_fourier_1_modulus_lower": "0.000000001645061688110",
+  "J_fourier_2_modulus_upper": "0.000000000000107845815",
+  "B9_fourier_1_modulus_lower": "0.717814887347",
+  "B9_fourier_2_modulus_upper": "0.023131294490",
+  "shifted_Cauchy_contradiction_margin_lower": "0.003334847647",
+  "B9_min_strict_upper": "-0.002",
+  "B9_max_strict_lower": "0.99999999",
+  "B10_fourier_1_modulus_lower": "6.546265311820"
+}
